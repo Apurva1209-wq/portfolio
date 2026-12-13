@@ -68,16 +68,11 @@ export const portfolioData = {
     initials: "AP",
     role: ".NET Developer | ASP.NET Core | C# | REST APIs | SQL",
     location: "Kharghar, Navi Mumbai, India",
-    availability: "Available to join within 30 days",
     summary:
-      ".NET Developer and MCA student (CGPA 9.45) building secure, scalable web apps with C#, ASP.NET Core 8, Entity Framework Core and MySQL. Built a role-based system with JWT, 18+ REST APIs, clean architecture and SignalR, and improved query performance by 35%. Strong in OOP, MVC, SQL optimization, Git and CI/CD, with Jira and Slack teamwork. Available to join within 30 days.",
+      ".NET Developer and MCA student (CGPA 9.45) building secure, scalable web apps with C#, ASP.NET Core 8, Entity Framework Core and MySQL. Built a role-based system with JWT, 18+ REST APIs, clean architecture and SignalR, and improved query performance by 35%. Strong in OOP, MVC, SQL optimization, Git and CI/CD, with Jira and Slack teamwork.",
     photoUrl: "/images/apurva-profile.jpeg",
     resume: {
       localUrl: "/Apurva_Patil_Resume.pdf",
-      viewUrl:
-        "https://drive.google.com/file/d/1V_6uuv-UBaW6bHx0UwtUQBNM9K9LoQov/view?usp=drive_link",
-      downloadUrl:
-        "https://drive.google.com/uc?export=download&id=1V_6uuv-UBaW6bHx0UwtUQBNM9K9LoQov",
     },
     contact: {
       email: "patilapurva1209@gmail.com",
@@ -85,7 +80,7 @@ export const portfolioData = {
       linkedin: "https://linkedin.com/in/apurva-patil-147935289",
       location: "Kharghar, Navi Mumbai, India",
       subheading:
-        "Available to join within 30 days. Reach out for .NET Developer, backend, or full-stack software engineering opportunities.",
+        "Reach out for .NET Developer, backend, or full-stack software engineering opportunities.",
     },
     stats: [
       {

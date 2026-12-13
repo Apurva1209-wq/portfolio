@@ -9,7 +9,7 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 export function Contact() {
   const reducedMotion = useReducedMotion();
-  const { contact, name, availability } = portfolioData.profile;
+  const { contact, name } = portfolioData.profile;
 
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
@@ -88,11 +88,6 @@ export function Contact() {
             className="lg:col-span-5 space-y-4"
           >
             <div className="glass-panel rounded-3xl p-6 sm:p-8 border border-violet-400/25 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/35 text-xs font-mono text-cyan-200">
-                <span className="w-2 h-2 rounded-full bg-cyan-400" />
-                <span>{availability}</span>
-              </div>
-
               <div className="space-y-3">
                 <a
                   href={`mailto:${contact.email}`}

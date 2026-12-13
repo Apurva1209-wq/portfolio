@@ -50,13 +50,8 @@ export function Hero() {
             {...reveal(0.18)}
             className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-3.5 py-1.5 rounded-full glass-pill text-xs font-mono text-cyan-200"
           >
-            <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_10px_#22D3EE]" />
-            <span>{profile.availability}</span>
-            <span className="text-slate-500">•</span>
-            <span className="inline-flex items-center gap-1 text-slate-300">
-              <MapPin className="w-3.5 h-3.5 text-violet-400 shrink-0" />
-              {profile.location}
-            </span>
+            <MapPin className="w-3.5 h-3.5 text-violet-400 shrink-0" />
+            <span className="text-slate-200">{profile.location}</span>
           </motion.div>
 
           <motion.div {...reveal(0.26)} className="space-y-3">
@@ -77,9 +72,8 @@ export function Hero() {
             className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-1"
           >
             <MagneticButton
-              href={profile.resume.downloadUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={profile.resume.localUrl}
+              download="Apurva_Patil_Resume.pdf"
               className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-violet-600 to-cyan-500 text-white font-display text-sm font-semibold tracking-wide shadow-glow-violet hover:shadow-glow-cyan transition-all duration-300"
             >
               <Download className="w-4 h-4" />
