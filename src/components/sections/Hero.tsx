@@ -11,7 +11,6 @@ import {
   Linkedin,
   Mail,
   MapPin,
-  Sparkles,
 } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { MagneticButton } from "@/components/ui/MagneticButton";
@@ -29,6 +28,9 @@ export function Hero() {
   const contentRef = useRef<HTMLDivElement>(null);
 
   const { profile } = portfolioData;
+  const nameParts = profile.name.split(" ");
+  const firstTwo = nameParts.slice(0, 2).join(" ");
+  const lastName = nameParts.slice(2).join(" ");
 
   useEffect(() => {
     if (reducedMotion || !sectionRef.current || !contentRef.current) return;
@@ -69,7 +71,7 @@ export function Hero() {
       {/* Readability scrim: vertical fade on mobile, left-to-right fade on desktop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 lg:inset-y-0 lg:right-auto lg:w-[62%] bg-gradient-to-t from-[#040714]/95 via-[#040714]/72 to-[#040714]/15 lg:bg-gradient-to-r lg:from-[#040714]/88 lg:via-[#040714]/65 lg:to-transparent -z-0"
+        className="pointer-events-none absolute inset-0 lg:inset-y-0 lg:right-auto lg:w-[64%] bg-gradient-to-t from-[#040714]/95 via-[#040714]/75 to-[#040714]/15 lg:bg-gradient-to-r lg:from-[#040714]/90 lg:via-[#040714]/68 lg:to-transparent -z-0"
       />
 
       <div
@@ -77,62 +79,42 @@ export function Hero() {
         className="relative z-10 max-w-content mx-auto w-full my-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center"
       >
         {/* Left Content Column */}
-        <div className="lg:col-span-7 flex flex-col items-start space-y-4 sm:space-y-5 lg:space-y-6 pt-36 sm:pt-44 lg:pt-0">
-          {/* Role & Location Badge */}
+        <div className="lg:col-span-7 flex flex-col items-start space-y-5 sm:space-y-6 pt-40 sm:pt-44 lg:pt-0">
+          {/* Availability & Location Badge */}
           <motion.div
-            {...reveal(0.15)}
-            className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill text-[11px] sm:text-xs font-mono uppercase tracking-[0.16em] text-cyan-200"
+            {...reveal(0.12)}
+            className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill text-[11px] sm:text-xs font-mono text-cyan-200"
           >
             <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_10px_#22D3EE]" />
-            <span>{profile.role}</span>
+            <span className="uppercase tracking-[0.14em]">{profile.availability}</span>
             <span className="text-slate-500">•</span>
-            <span className="inline-flex items-center gap-1 text-slate-300 normal-case tracking-normal">
-              <MapPin className="w-3 h-3 text-violet-400" />
+            <span className="inline-flex items-center gap-1 text-slate-300">
+              <MapPin className="w-3 h-3 text-violet-400 shrink-0" />
               {profile.location}
             </span>
           </motion.div>
 
-          {/* Main Name Heading */}
-          <motion.div {...reveal(0.25)} className="space-y-2 sm:space-y-3">
-            <h1 className="font-display text-[2.75rem] sm:text-7xl xl:text-[5.5rem] font-bold tracking-tight leading-[0.98] text-slate-50">
-              {profile.name.split(" ")[0]}{" "}
-              <span className="text-gradient-electric">
-                {profile.name.split(" ").slice(1).join(" ")}
-              </span>
+          {/* Main Name & Title */}
+          <motion.div {...reveal(0.22)} className="space-y-3 sm:space-y-4">
+            <h1 className="font-display text-[2.6rem] sm:text-6xl xl:text-[5rem] font-bold tracking-tight leading-[1.01] text-slate-50">
+              {firstTwo}{" "}
+              {lastName && (
+                <span className="text-gradient-electric">{lastName}</span>
+              )}
             </h1>
 
-            <p className="font-display text-lg sm:text-2xl lg:text-[1.65rem] font-medium text-slate-200/95 max-w-2xl leading-snug">
+            <p className="font-mono text-xs sm:text-sm lg:text-base tracking-[0.06em] text-cyan-300 font-medium">
+              {profile.role}
+            </p>
+
+            <p className="font-body text-base sm:text-lg lg:text-xl text-slate-200/90 max-w-[52ch] leading-relaxed">
               {profile.tagline}
             </p>
           </motion.div>
 
-          {/* Short Intro */}
-          <motion.p
-            {...reveal(0.35)}
-            className="font-body text-sm sm:text-[1.0625rem] text-slate-300/90 max-w-[56ch] leading-relaxed"
-          >
-            {profile.intro}
-          </motion.p>
-
-          {/* Quick Fact Chips */}
-          <motion.div
-            {...reveal(0.42)}
-            className="flex flex-wrap gap-2"
-          >
-            {profile.quickFacts.map((fact) => (
-              <span
-                key={fact}
-                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-lg bg-slate-900/80 border border-violet-400/25 text-[11px] sm:text-xs font-mono text-violet-200 backdrop-blur-md"
-              >
-                <Sparkles className="w-3 h-3 text-cyan-400" />
-                {fact}
-              </span>
-            ))}
-          </motion.div>
-
           {/* Primary CTAs */}
           <motion.div
-            {...reveal(0.5)}
+            {...reveal(0.36)}
             className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1"
           >
             <MagneticButton
@@ -153,11 +135,8 @@ export function Hero() {
             </MagneticButton>
           </motion.div>
 
-          {/* Social Links */}
-          <motion.div
-            {...reveal(0.6)}
-            className="flex items-center gap-3 pt-2"
-          >
+          {/* Social Links (No Phone Number) */}
+          <motion.div {...reveal(0.46)} className="flex items-center gap-3 pt-1">
             <a
               href={profile.contact.github}
               target="_blank"
@@ -180,7 +159,7 @@ export function Hero() {
 
             <a
               href={`mailto:${profile.contact.email}`}
-              aria-label="Email Apurva Patil"
+              aria-label="Email Apurva Sunil Patil"
               className="inline-flex items-center gap-2 h-10 px-4 rounded-full glass-pill text-xs font-mono text-slate-200 hover:text-cyan-300 hover:border-cyan-400/60 transition-colors"
             >
               <Mail className="w-3.5 h-3.5 text-violet-400" />
@@ -190,10 +169,10 @@ export function Hero() {
           </motion.div>
         </div>
 
-        {/* Right Column Spacer for Desktop 3D Sphere Focus + Subtle Interaction Hint */}
+        {/* Right Column Spacer for Desktop 3D Morphing Particle Sphere */}
         <div className="hidden lg:flex lg:col-span-5 items-end justify-end min-h-[420px] pointer-events-none">
           <motion.div
-            {...reveal(0.7)}
+            {...reveal(0.66)}
             className="glass-pill px-3.5 py-1.5 rounded-full text-[11px] font-mono uppercase tracking-[0.2em] text-slate-300/90"
           >
             Move cursor to morph field
@@ -202,7 +181,7 @@ export function Hero() {
       </div>
 
       {/* Bottom Scroll Cue */}
-      <div className="relative z-10 max-w-content mx-auto w-full flex items-center justify-between pt-8">
+      <div className="relative z-10 max-w-content mx-auto w-full flex items-center justify-between pt-6">
         <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-slate-400">
           01 / Spatial Intro
         </span>

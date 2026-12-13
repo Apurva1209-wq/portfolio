@@ -17,16 +17,17 @@ export const metadata: Metadata = {
   title: portfolioData.profile.meta.title,
   description: portfolioData.profile.meta.description,
   keywords: [
+    "Apurva Sunil Patil",
     "Apurva Patil",
-    "Full Stack Developer",
-    "ASP.NET Core",
+    ".NET Developer",
+    "ASP.NET Core 8",
     "C#",
+    "Entity Framework Core",
+    "REST APIs",
+    "SignalR",
+    "MySQL",
     "React.js",
     "Next.js",
-    "Node.js",
-    "MERN Stack",
-    "TypeScript",
-    "Three.js",
     "Navi Mumbai",
   ],
   authors: [{ name: portfolioData.profile.name }],
@@ -63,7 +64,7 @@ const jsonLd = {
   ],
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Navi Mumbai",
+    addressLocality: "Kharghar, Navi Mumbai",
     addressRegion: "Maharashtra",
     addressCountry: "India",
   },
@@ -89,7 +90,7 @@ export default function RootLayout({
         />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
         />
         <script
           type="application/ld+json"

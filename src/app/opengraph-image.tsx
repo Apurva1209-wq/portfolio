@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Apurva Patil | Full Stack Developer";
+export const alt = "Apurva Sunil Patil | .NET Developer";
 export const size = {
   width: 1200,
   height: 630,
@@ -63,7 +63,7 @@ export default async function Image() {
                 backgroundColor: "#22D3EE",
               }}
             />
-            <span>Apurva Patil</span>
+            <span>Apurva Sunil Patil</span>
           </div>
           <div
             style={{
@@ -73,30 +73,30 @@ export default async function Image() {
               letterSpacing: "2px",
             }}
           >
-            Navi Mumbai, India
+            Kharghar, Navi Mumbai
           </div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           <div
             style={{
-              fontSize: "68px",
+              fontSize: "64px",
               fontWeight: 800,
               color: "#F8FAFC",
               lineHeight: 1.08,
               letterSpacing: "-2px",
             }}
           >
-            Full Stack Developer
+            .NET Developer
           </div>
           <div
             style={{
-              fontSize: "34px",
+              fontSize: "32px",
               color: "#A78BFA",
               fontWeight: 600,
             }}
           >
-            ASP.NET Core • React • Next.js • Node.js • Three.js
+            ASP.NET Core 8 • C# • EF Core • REST APIs • SQL • React
           </div>
         </div>
 
@@ -116,7 +116,7 @@ export default async function Image() {
               fontFamily: "monospace",
             }}
           >
-            Interactive 3D Portfolio & Web Engineering
+            18+ REST APIs • 35% Faster SQL • MCA CGPA 9.45
           </div>
           <div
             style={{
