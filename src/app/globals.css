@@ -1,0 +1,142 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Warm Editorial "Paper" Theme (Default) */
+  --paper: #F4EDE4;
+  --paper-2: #EBE1D5;
+  --ink: #14110F;
+  --ink-2: #1D1916;
+  --peach: #FF9F7A;
+  --coral: #E8704A;
+  --peach-soft: #FFD9C7;
+  --muted-light: #6B625A;
+  --muted-dark: #A8A098;
+
+  --bg: var(--paper);
+  --surface: #FCFAF7;
+  --surface-alt: var(--paper-2);
+  --text: var(--ink);
+  --muted: var(--muted-light);
+  --border: #DED3C6;
+  --accent: var(--peach);
+  --accent-soft: var(--peach-soft);
+  --accent-ink: var(--coral);
+
+  /* Fonts */
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-body: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.dark,
+[data-theme="dark"] {
+  /* Deep Ink Inversion */
+  --bg: var(--ink);
+  --surface: var(--ink-2);
+  --surface-alt: #221E1B;
+  --text: #F4EDE4;
+  --muted: var(--muted-dark);
+  --border: rgba(244, 237, 228, 0.12);
+  --accent: var(--peach);
+  --accent-soft: rgba(255, 159, 122, 0.16);
+  --accent-ink: var(--peach);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--text);
+  scroll-behavior: auto !important; /* Lenis handles smooth scroll */
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.0625rem; /* ~17px */
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Accessible focus visible outlines */
+:focus-visible {
+  outline: 2px solid var(--peach);
+  outline-offset: 3px;
+}
+
+/* Custom Selection: Warm Peach with Ink text */
+::selection {
+  background-color: var(--peach);
+  color: var(--ink);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--coral);
+}
+
+/* Film Grain Texture for Backgrounds Only (pointer-events-none, z-0) */
+.bg-grain {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Arch Frame Shape for Editorial Portrait */
+.arch-frame {
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
+}
+
+/* Ink Section Inversion Classes */
+.section-ink {
+  background-color: var(--ink);
+  color: #F4EDE4;
+  border-color: rgba(244, 237, 228, 0.12);
+}
+.section-ink .text-muted {
+  color: var(--muted-dark);
+}
+.section-ink .border-divider {
+  border-color: rgba(244, 237, 228, 0.12);
+}
+
+/* Editorial Heading Scales */
+.hero-name {
+  font-size: clamp(4rem, 14vw, 13rem);
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+}
+
+.section-title {
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}

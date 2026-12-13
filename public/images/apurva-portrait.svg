@@ -1,0 +1,54 @@
+<svg width="400" height="520" viewBox="0 0 400 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD9C7"/>
+      <stop offset="45%" stop-color="#F4EDE4"/>
+      <stop offset="100%" stop-color="#FF9F7A"/>
+    </linearGradient>
+    <radialGradient id="faceGrad" cx="50%" cy="38%" r="45%">
+      <stop offset="0%" stop-color="#FFF5F0"/>
+      <stop offset="85%" stop-color="#F7D3C1"/>
+      <stop offset="100%" stop-color="#EAA68C"/>
+    </radialGradient>
+  </defs>
+  <!-- Background -->
+  <rect width="400" height="520" fill="url(#bgGrad)"/>
+  
+  <!-- Subtle decorative grid -->
+  <path d="M0 130 H400 M0 260 H400 M0 390 H400 M100 0 V520 M200 0 V520 M300 0 V520" stroke="#14110F" stroke-opacity="0.04" stroke-width="1"/>
+
+  <!-- Shoulders / Blazer -->
+  <path d="M80 520 C80 370, 130 310, 200 310 C270 310, 320 370, 320 520 Z" fill="#14110F"/>
+  <!-- Shirt collar -->
+  <path d="M175 310 L200 380 L225 310 Z" fill="#FFFFFF"/>
+  <path d="M190 310 L200 350 L210 310" stroke="#E8704A" stroke-width="2"/>
+
+  <!-- Neck -->
+  <path d="M175 240 H225 V320 H175 Z" fill="#EAA68C"/>
+
+  <!-- Head / Face -->
+  <ellipse cx="200" cy="200" rx="68" ry="85" fill="url(#faceGrad)" stroke="#14110F" stroke-width="2.5"/>
+
+  <!-- Hair -->
+  <path d="M132 170 C130 110, 160 85, 200 85 C240 85, 270 110, 268 170 C255 140, 235 125, 200 125 C165 125, 145 140, 132 170 Z" fill="#14110F"/>
+
+  <!-- Eyebrows -->
+  <path d="M152 175 Q168 168 184 174" stroke="#14110F" stroke-width="3" stroke-linecap="round"/>
+  <path d="M216 174 Q232 168 248 175" stroke="#14110F" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Eyes -->
+  <ellipse cx="168" cy="190" rx="7" ry="5.5" fill="#14110F"/>
+  <ellipse cx="232" cy="190" rx="7" ry="5.5" fill="#14110F"/>
+  <circle cx="170" cy="188" r="2" fill="#FFFFFF"/>
+  <circle cx="234" cy="188" r="2" fill="#FFFFFF"/>
+
+  <!-- Nose -->
+  <path d="M200 190 V215 H206" stroke="#14110F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Smile -->
+  <path d="M182 235 Q200 248 218 235" stroke="#E8704A" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Editorial Monogram Badge -->
+  <rect x="50" y="450" width="300" height="42" rx="8" fill="#14110F" fill-opacity="0.9"/>
+  <text x="200" y="476" font-family="Georgia, serif" font-size="15" font-style="italic" fill="#FFD9C7" text-anchor="middle" letter-spacing="1">Apurva Patil • Full Stack Developer</text>
+</svg>

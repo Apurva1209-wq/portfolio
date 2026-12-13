@@ -1,0 +1,22 @@
+<svg width="800" height="500" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#141417"/>
+  <defs>
+    <radialGradient id="peachGlow2" cx="60%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FFD3BD" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#141417" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid2" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#grid2)"/>
+  <circle cx="480" cy="200" r="280" fill="url(#peachGlow2)"/>
+  <rect x="120" y="80" width="560" height="340" rx="16" fill="#1B1B20" stroke="rgba(255,184,154,0.2)" stroke-width="1"/>
+  <!-- UI mockup elements -->
+  <rect x="150" y="110" width="160" height="18" rx="4" fill="#FFB89A" fill-opacity="0.9"/>
+  <rect x="150" y="160" width="240" height="130" rx="10" fill="#141417" stroke="rgba(255,255,255,0.08)"/>
+  <rect x="410" y="160" width="240" height="130" rx="10" fill="#141417" stroke="rgba(255,255,255,0.08)"/>
+  <circle cx="270" cy="225" r="30" stroke="#FFB89A" stroke-width="3" stroke-dasharray="120 40"/>
+  <path d="M440 230L480 190L530 240L600 180" stroke="#E8896A" stroke-width="3" stroke-linecap="round"/>
+  <text x="400" y="360" font-family="monospace" font-size="14" fill="#8C8680" text-anchor="middle" letter-spacing="2">INTELLISTEM // EDTECH PLATFORM</text>
+</svg>
