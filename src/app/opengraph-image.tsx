@@ -96,7 +96,7 @@ export default async function Image() {
               fontWeight: 600,
             }}
           >
-            ASP.NET Core 8 • C# • EF Core • REST APIs • SQL • React
+            ASP.NET Core 8 • C# • Web API • SQL • Generative AI
           </div>
         </div>
 

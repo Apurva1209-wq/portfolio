@@ -109,7 +109,7 @@ export function Experience() {
                   <div>
                     <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-cyan-300 mb-1">
                       <Briefcase className="w-3.5 h-3.5" />
-                      <span>{exp.current ? "Current Role" : "Internship / Training"}</span>
+                      <span>{exp.current ? "Recent Internship" : "Internship / Training"}</span>
                     </div>
                     <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-50">
                       {exp.role}

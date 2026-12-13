@@ -51,13 +51,15 @@ function GlobeFallbackView() {
 const GLOBE_SKILLS = [
   "C#",
   "ASP.NET Core 8",
-  "EF Core",
   "Web API",
+  "EF Core",
   "MVC",
   "LINQ",
+  "ADO.NET",
   "JWT",
   "SignalR",
   "Clean Architecture",
+  "RESTful APIs",
   "MySQL",
   "Oracle SQL",
   "MongoDB",
@@ -68,11 +70,9 @@ const GLOBE_SKILLS = [
   "JavaScript",
   "Python",
   "Java",
-  "Node.js",
-  "Git & GitHub",
-  "CI/CD",
-  "Oracle Cloud",
-  "DSA & OOP",
+  "Generative AI",
+  "Prompt Engineering",
+  "OCI",
 ];
 
 function GlobeAssembly({

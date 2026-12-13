@@ -2,7 +2,6 @@ export interface ExperienceItem {
   id: string;
   role: string;
   company: string;
-  companyUrl?: string;
   location?: string;
   period: string;
   current: boolean;
@@ -19,8 +18,6 @@ export interface ProjectItem {
   description: string;
   technologies: string[];
   highlights?: string[];
-  features?: string[];
-  isSpecial3D?: boolean;
   githubUrl?: string;
   liveUrl?: string;
 }
@@ -66,10 +63,10 @@ export const portfolioData = {
   profile: {
     name: "Apurva Sunil Patil",
     initials: "AP",
-    role: ".NET Developer | ASP.NET Core | C# | REST APIs | SQL",
-    location: "Kharghar, Navi Mumbai, India",
+    role: ".NET Developer | ASP.NET Core | C# | Web API | SQL | Generative AI",
+    location: "Kharghar, Navi Mumbai, Maharashtra, India",
     summary:
-      ".NET Developer and MCA student (CGPA 9.45) building secure, scalable web apps with C#, ASP.NET Core 8, Entity Framework Core and MySQL. Built a role-based system with JWT, 18+ REST APIs, clean architecture and SignalR, and improved query performance by 35%. Strong in OOP, MVC, SQL optimization, Git and CI/CD, with Jira and Slack teamwork.",
+      ".NET Developer and MCA student (CGPA: 9.45) with hands-on experience developing web applications using C#, ASP.NET Core 8, Entity Framework Core, RESTful Web APIs and MySQL. Developed a role-based application featuring JWT authentication, 18+ REST APIs, Clean Architecture and SignalR, achieving 35% improvement in SQL query performance. Knowledge of OOP, MVC, LINQ, SQL optimization, Generative AI, Large Language Models (LLMs), Prompt Engineering and AI API Integration. Familiar with Git, GitHub, CI/CD, debugging and collaborative software development.",
     photoUrl: "/images/apurva-profile.jpeg",
     resume: {
       localUrl: "/Apurva-Patil-Resume.pdf",
@@ -78,9 +75,9 @@ export const portfolioData = {
       email: "patilapurva1209@gmail.com",
       github: "https://github.com/Apurva1209-wq",
       linkedin: "https://linkedin.com/in/apurva-patil-147935289",
-      location: "Kharghar, Navi Mumbai, India",
+      location: "Kharghar, Navi Mumbai, Maharashtra, India",
       subheading:
-        "Reach out for .NET Developer, backend, or full-stack software engineering opportunities.",
+        "Reach out for .NET Developer, backend, full-stack, or Generative AI engineering opportunities.",
     },
     stats: [
       {
@@ -93,7 +90,7 @@ export const portfolioData = {
         value: "35%",
         numericValue: 35,
         suffix: "%",
-        label: "Query Performance Gain",
+        label: "SQL Query Gain",
       },
       {
         value: "9.45",
@@ -110,105 +107,125 @@ export const portfolioData = {
     ] as StatItem[],
     meta: {
       url: "https://apurvapatil.dev",
-      title: "Apurva Sunil Patil | .NET Developer | ASP.NET Core | C# | SQL",
+      title:
+        "Apurva Sunil Patil | .NET Developer | ASP.NET Core | C# | Web API | SQL | Generative AI",
       description:
-        "Apurva Sunil Patil — .NET Developer and MCA student (CGPA 9.45) building secure, scalable web apps with C#, ASP.NET Core 8, Entity Framework Core, MySQL, SignalR, and React.",
+        "Apurva Sunil Patil — .NET Developer and MCA student (CGPA 9.45) experienced in C#, ASP.NET Core 8, Entity Framework Core, RESTful Web APIs, SignalR, MySQL, React.js, Next.js, and Generative AI.",
     },
   },
 
   skillCategories: [
     {
       id: "languages",
-      name: "Languages",
+      name: "Programming Languages",
       description: "Core programming and query languages",
       skills: ["C#", "SQL", "JavaScript", "Python", "Java"],
     },
     {
       id: "dotnet",
-      name: ".NET",
-      description: "Backend frameworks, APIs, auth, and architecture",
+      name: ".NET Technologies",
+      description: "Enterprise backend frameworks, data access, and architecture",
       skills: [
         "ASP.NET Core 8",
-        "Web API",
+        "ASP.NET Core Web API",
         "MVC",
-        "EF Core",
+        "Entity Framework Core",
         "LINQ",
+        "ADO.NET",
         "Dependency Injection",
-        "JWT",
+        "JWT Authentication",
         "SignalR",
         "Clean Architecture",
       ],
     },
     {
+      id: "backend",
+      name: "Backend Development",
+      description: "API design, protocols, and access control",
+      skills: [
+        "RESTful APIs",
+        "HTTP Methods",
+        "JSON",
+        "CRUD Operations",
+        "Authentication",
+        "Authorization",
+      ],
+    },
+    {
       id: "databases",
       name: "Databases",
-      description: "Relational and NoSQL data stores and optimization",
-      skills: ["MySQL", "Oracle SQL", "MongoDB", "SQL Query Optimization"],
+      description: "Relational and NoSQL design and query tuning",
+      skills: [
+        "MySQL",
+        "Oracle SQL",
+        "MongoDB",
+        "Database Design",
+        "SQL Query Optimization",
+      ],
     },
     {
       id: "frontend",
       name: "Frontend",
-      description: "Responsive UI engineering",
+      description: "Modern responsive UI engineering",
       skills: ["React.js", "Next.js", "HTML5", "CSS3", "Tailwind CSS"],
     },
     {
-      id: "cloud-devops",
-      name: "Cloud/DevOps",
-      description: "Version control, CI/CD, cloud, and delivery",
+      id: "generative-ai",
+      name: "Generative AI",
+      description: "LLM workflows, prompting, and AI-powered applications",
+      skills: [
+        "Generative AI",
+        "LLM Fundamentals",
+        "Prompt Engineering",
+        "AI API Integration",
+        "AI-Powered Applications",
+        "Text-to-Image Generation",
+      ],
+    },
+    {
+      id: "tools-devops",
+      name: "Tools & DevOps",
+      description: "Version control, CI/CD, testing, cloud, and teamwork",
       skills: [
         "Git",
         "GitHub",
         "CI/CD",
-        "Oracle Cloud Infrastructure",
-        "Deployment",
-        "Debugging",
+        "Postman",
+        "Visual Studio",
+        "VS Code",
+        "Jira",
+        "Slack",
+        "OCI",
       ],
     },
     {
-      id: "tools",
-      name: "Tools",
-      description: "IDEs, API testing, and collaboration workflows",
-      skills: ["Visual Studio", "VS Code", "Postman", "Jira", "Slack", "Zoho Mail"],
-    },
-    {
-      id: "additional",
-      name: "Additional",
-      description: "Node runtime services and Generative AI integration",
-      skills: [
-        "Node.js",
-        "Express.js",
-        "Generative AI API Integration",
-        "Prompt Engineering",
-      ],
-    },
-    {
-      id: "core-cs",
-      name: "Core CS",
-      description: "Foundational computer science and API principles",
-      skills: ["DSA", "OOP", "RESTful API Design"],
+      id: "ai-tools",
+      name: "AI Tools",
+      description: "AI assistants for engineering productivity",
+      skills: ["ChatGPT", "Claude", "AI Coding Assistants"],
     },
   ] as SkillCategory[],
 
+  // Ordered newest first
   experiences: [
     {
       id: "intellobloom",
-      role: "Software Development Trainee",
+      role: "Software Developer Intern",
       company: "Intellobloom Interactive Learnings Pvt. Ltd.",
-      period: "Jul 2026 - Present",
+      period: "Jul 2026 - Dec 2026",
       current: true,
       technologies: [
-        "REST APIs",
         "IntelliSTEM",
+        "REST APIs",
         "Git",
-        "CI/CD",
+        "GitHub",
         "Jira",
         "Slack",
         "Zoho Mail",
       ],
       responsibilities: [
-        "IntelliSTEM platform REST APIs, database models and reusable components.",
-        "Git, CI/CD and debugging across environments.",
-        "Team collaboration via Jira, Slack and Zoho Mail.",
+        "Contributed to IntelliSTEM platform development, working on web application features, REST APIs, database models and reusable frontend components.",
+        "Used Git/GitHub for version control and supported application testing, debugging and deployment workflows; collaborated through Jira, Slack and Zoho Mail.",
       ],
     },
     {
@@ -219,7 +236,7 @@ export const portfolioData = {
       current: false,
       technologies: ["SEO", "Structured Metadata", "Web Optimization"],
       responsibilities: [
-        "20% more organic traffic through SEO and structured metadata.",
+        "Improved organic website traffic by 20% through SEO optimization and structured metadata implementation.",
       ],
     },
     {
@@ -229,9 +246,9 @@ export const portfolioData = {
       location: "Bengaluru",
       period: "Nov 2023 - Jan 2024",
       current: false,
-      technologies: ["Python", "Data Preprocessing", "Basic Models"],
+      technologies: ["Python", "Data Preprocessing", "Machine Learning"],
       responsibilities: [
-        "Python mini apps, data preprocessing and basic models.",
+        "Developed Python mini-applications involving data preprocessing and basic machine learning implementation.",
       ],
     },
   ] as ExperienceItem[],
@@ -240,11 +257,11 @@ export const portfolioData = {
     {
       id: "lexmanage",
       index: "01",
-      title: "LexManage, Lawyer Management System",
+      title: "LexManage – Lawyer Management System",
       category: "Featured • .NET Full Stack",
       featured: true,
       description:
-        "Role-based lawyer management system featuring clean architecture, 18+ REST APIs, 35% better SQL query performance, and real-time SignalR updates.",
+        "Secure role-based application featuring JWT authentication, authorization, 18+ RESTful APIs using Clean Architecture, 35% SQL query performance improvement, and real-time SignalR communication.",
       technologies: [
         "ASP.NET Core 8",
         "C#",
@@ -254,24 +271,24 @@ export const portfolioData = {
         "SignalR",
       ],
       highlights: [
-        "Role-based security with JWT authentication & authorization",
-        "18+ REST APIs built with Clean Architecture",
-        "35% better query performance through SQL optimization",
-        "Real-time updates with SignalR",
+        "Secure role-based application with JWT authentication and authorization",
+        "18+ RESTful APIs using Clean Architecture",
+        "Optimized SQL queries, improving query performance by 35%",
+        "Real-time communication using SignalR",
       ],
     },
     {
       id: "shri-balaji-agency",
       index: "02",
-      title: "Shri Balaji Agency Web Platform",
-      category: "MERN Full Stack",
+      title: "Shri Balaji Agency – Web Application",
+      category: "Full Stack Web",
       description:
-        "Modular full-stack web platform with optimized APIs, 25% faster page loads, and improved engagement through SEO and structured metadata.",
-      technologies: ["React.js", "Node.js", "Express.js", "MongoDB"],
+        "Full-stack web application built with reusable components, REST API integration and database operations, improving page load performance by 25%.",
+      technologies: ["React.js", "Next.js", "Node.js", "Express.js", "MongoDB"],
       highlights: [
-        "Modular full-stack app with optimized APIs",
-        "25% faster page loads",
-        "Better engagement through SEO and structured metadata",
+        "Full-stack application with reusable components",
+        "REST API integration and database operations",
+        "Improved page load performance by 25%",
       ],
     },
     {
@@ -280,11 +297,11 @@ export const portfolioData = {
       title: "AI Text-to-Image Generator",
       category: "Generative AI",
       description:
-        "Third-party AI API integration for prompt-driven image generation with structured workflows and error handling.",
-      technologies: ["Python", "REST APIs", "JavaScript"],
+        "Integrated Generative AI APIs for prompt-based image generation with API request handling and error management.",
+      technologies: ["Python", "JavaScript", "Generative AI APIs"],
       highlights: [
-        "Third-party AI API integration",
-        "Structured workflows and error handling",
+        "Prompt-based image generation with Generative AI APIs",
+        "API request handling and error management",
       ],
     },
   ] as ProjectItem[],
@@ -324,13 +341,13 @@ export const portfolioData = {
   achievements: [
     {
       id: "inova-2025",
-      title: "1st Rank, Thinker Tank and Poster Presentation",
+      title: "1st Rank – Thinker Tank and Poster Presentation",
       description: "iNova 2025",
       highlight: true,
     },
     {
       id: "dsa-100",
-      title: "100+ DSA Problems Solved",
+      title: "Solved 100+ Data Structures and Algorithms Problems",
       description: "LeetCode and HackerRank",
     },
   ] as AchievementItem[],
