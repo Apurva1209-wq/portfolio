@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -17,42 +17,50 @@ interface LenisContextType {
     options?: { offset?: number; duration?: number }
   ) => void;
   scrollProgress: number;
+  scrollProgressRef: React.MutableRefObject<number>;
 }
+
+const fallbackProgressRef = { current: 0 };
 
 const LenisContext = createContext<LenisContextType>({
   lenis: null,
   scrollTo: () => {},
   scrollProgress: 0,
+  scrollProgressRef: fallbackProgressRef,
 });
 
 export function ScrollProvider({ children }: { children: React.ReactNode }) {
   const [lenisInstance, setLenisInstance] = useState<Lenis | null>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const scrollProgressRef = useRef(0);
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    // If reduced motion is requested, use gentle scrolling
     const lenis = new Lenis({
-      duration: reducedMotion ? 0.3 : 1.2,
+      duration: reducedMotion ? 0.25 : 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: "vertical",
       gestureOrientation: "vertical",
       smoothWheel: !reducedMotion,
-      touchMultiplier: 1.5,
+      touchMultiplier: 1.4,
     });
 
     setLenisInstance(lenis);
 
-    // Sync Lenis scroll with GSAP ScrollTrigger
-    const onScroll = () => {
+    const updateProgress = () => {
       ScrollTrigger.update();
-      const progress =
-        window.scrollY /
-        Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      setScrollProgress(Math.min(1, Math.max(0, progress)));
+      const maxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      scrollProgressRef.current = progress;
+      setScrollProgress(progress);
     };
 
-    lenis.on("scroll", onScroll);
+    lenis.on("scroll", updateProgress);
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
 
     const tickerCallback = (time: number) => {
       lenis.raf(time * 1000);
@@ -63,6 +71,7 @@ export function ScrollProvider({ children }: { children: React.ReactNode }) {
 
     return () => {
       gsap.ticker.remove(tickerCallback);
+      window.removeEventListener("scroll", updateProgress);
       lenis.destroy();
     };
   }, [reducedMotion]);
@@ -74,15 +83,14 @@ export function ScrollProvider({ children }: { children: React.ReactNode }) {
     if (lenisInstance) {
       lenisInstance.scrollTo(target, {
         offset: options?.offset ?? 0,
-        duration: options?.duration ?? (reducedMotion ? 0.4 : 1.2),
+        duration: options?.duration ?? (reducedMotion ? 0.3 : 1.15),
       });
+    } else if (typeof target === "string") {
+      document
+        .querySelector(target)
+        ?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
     } else {
-      if (typeof target === "string") {
-        const el = document.querySelector(target);
-        el?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
-      } else {
-        target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
-      }
+      target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
     }
   };
 
@@ -92,6 +100,7 @@ export function ScrollProvider({ children }: { children: React.ReactNode }) {
         lenis: lenisInstance,
         scrollTo,
         scrollProgress,
+        scrollProgressRef,
       }}
     >
       {children}

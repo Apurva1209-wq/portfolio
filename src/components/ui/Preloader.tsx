@@ -2,76 +2,76 @@
 
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { portfolioData } from "@/data/portfolio";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 export function Preloader() {
   const [isDone, setIsDone] = useState(false);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsDone(true);
-    }, 1100);
+    const timer = setTimeout(
+      () => {
+        setIsDone(true);
+      },
+      reducedMotion ? 150 : 950
+    );
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [reducedMotion]);
 
-  const nameLetters = "APURVA PATIL".split("");
+  if (reducedMotion && isDone) return null;
 
   return (
     <AnimatePresence>
       {!isDone && (
         <motion.div
           key="preloader"
-          initial={{ clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)" }}
+          initial={{ opacity: 1 }}
           exit={{
-            clipPath: "polygon(0 0, 100% 0, 100% 0%, 0 0%)",
-            transition: { duration: 0.65, ease: [0.76, 0, 0.24, 1] },
+            opacity: 0,
+            transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
           }}
-          className="fixed inset-0 z-[10000] flex flex-col items-center justify-between p-8 sm:p-12 bg-paper text-ink"
+          aria-hidden="true"
+          className="fixed inset-0 z-[10000] flex flex-col items-center justify-center bg-[#040714] text-slate-50 select-none"
         >
-          {/* Top minimal status */}
-          <div className="w-full flex justify-between items-center text-xs font-mono uppercase tracking-widest text-muted">
-            <span className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-coral animate-ping" />
-              Initialising Folio
-            </span>
-            <span>Navi Mumbai, IN</span>
+          {/* Ambient radial glow */}
+          <div className="absolute w-72 h-72 rounded-full bg-violet-600/20 blur-[90px]" />
+
+          {/* Orbital Initials Emblem */}
+          <div className="relative flex items-center justify-center w-28 h-28">
+            <motion.div
+              animate={reducedMotion ? {} : { rotate: 360 }}
+              transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+              className="absolute inset-0 rounded-full border border-violet-500/40 border-t-cyan-400"
+            />
+            <motion.div
+              animate={reducedMotion ? {} : { rotate: -360 }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: "linear" }}
+              className="absolute inset-2 rounded-full border border-cyan-400/30 border-b-violet-400"
+            />
+            <motion.span
+              initial={reducedMotion ? false : { scale: 0.85, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              className="font-display text-3xl font-bold tracking-wider text-gradient-electric"
+            >
+              {portfolioData.profile.initials}
+            </motion.span>
           </div>
 
-          {/* Center Masked Letter Slide Up */}
-          <div className="overflow-hidden flex items-center justify-center">
-            {nameLetters.map((char, index) => (
-              <motion.span
-                key={index}
-                initial={{ y: "110%", opacity: 0 }}
-                animate={{ y: "0%", opacity: 1 }}
-                transition={{
-                  duration: 0.5,
-                  delay: index * 0.04,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className={`font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight ${
-                  char === " " ? "mr-4" : ""
-                }`}
-              >
-                {char}
-              </motion.span>
-            ))}
-          </div>
-
-          {/* Bottom Progress Bar */}
-          <div className="w-full max-w-xs">
-            <div className="w-full h-[1.5px] bg-border relative overflow-hidden">
+          <div className="mt-6 flex flex-col items-center gap-2">
+            <div className="w-44 h-[2px] rounded-full bg-slate-800 overflow-hidden">
               <motion.div
                 initial={{ width: "0%" }}
                 animate={{ width: "100%" }}
-                transition={{ duration: 0.9, ease: "easeInOut" }}
-                className="h-full bg-coral"
+                transition={{ duration: reducedMotion ? 0.1 : 0.8, ease: "easeInOut" }}
+                className="h-full bg-gradient-to-r from-violet-500 to-cyan-400"
               />
             </div>
-            <div className="flex justify-between items-center mt-2 text-[10px] font-mono text-muted">
-              <span>Full Stack Developer</span>
-              <span>2026 Edition</span>
-            </div>
+            <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-slate-400">
+              Initializing 3D Space
+            </span>
           </div>
         </motion.div>
       )}

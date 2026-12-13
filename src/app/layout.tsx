@@ -1,16 +1,21 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { ThemeProvider } from "@/context/ThemeContext";
+import { portfolioData } from "@/data/portfolio";
 import { ScrollProvider } from "@/hooks/useLenis";
 import { CustomCursor } from "@/components/ui/Cursor";
 import { Navbar } from "@/components/ui/Navbar";
 import { Preloader } from "@/components/ui/Preloader";
+import { SpatialCanvasHost } from "@/components/three/SpatialCanvasHost";
+
+export const viewport: Viewport = {
+  themeColor: "#040714",
+  colorScheme: "dark",
+};
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://apurvapatil.dev"),
-  title: "Apurva Patil | Full Stack Developer",
-  description:
-    "Apurva Patil is a Full Stack Developer specializing in ASP.NET Core, C#, React.js, Next.js, Node.js, and MERN stack development. Explore projects, technical skills, and professional experience.",
+  metadataBase: new URL(portfolioData.profile.meta.url),
+  title: portfolioData.profile.meta.title,
+  description: portfolioData.profile.meta.description,
   keywords: [
     "Apurva Patil",
     "Full Stack Developer",
@@ -23,33 +28,21 @@ export const metadata: Metadata = {
     "TypeScript",
     "Three.js",
     "Navi Mumbai",
-    "Software Engineer",
   ],
-  authors: [{ name: "Apurva Patil" }],
-  creator: "Apurva Patil",
+  authors: [{ name: portfolioData.profile.name }],
+  creator: portfolioData.profile.name,
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://apurvapatil.dev",
-    title: "Apurva Patil | Full Stack Developer",
-    description:
-      "Full Stack Developer specializing in ASP.NET Core, React.js, Next.js, and modern scalable web engineering.",
-    siteName: "Apurva Patil Portfolio",
-    images: [
-      {
-        url: "/images/apurva-profile.jpg",
-        width: 800,
-        height: 800,
-        alt: "Apurva Patil - Full Stack Developer",
-      },
-    ],
+    url: portfolioData.profile.meta.url,
+    title: portfolioData.profile.meta.title,
+    description: portfolioData.profile.meta.description,
+    siteName: `${portfolioData.profile.name} Portfolio`,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Apurva Patil | Full Stack Developer",
-    description:
-      "Full Stack Developer specializing in ASP.NET Core, React.js, Next.js, and modern interactive web engineering.",
-    images: ["/images/apurva-profile.jpg"],
+    title: portfolioData.profile.meta.title,
+    description: portfolioData.profile.meta.description,
   },
   icons: {
     icon: "/icon.svg",
@@ -61,12 +54,12 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Apurva Patil",
-  jobTitle: "Full Stack Developer",
-  url: "https://apurvapatil.dev",
+  name: portfolioData.profile.name,
+  jobTitle: portfolioData.profile.role,
+  url: portfolioData.profile.meta.url,
   sameAs: [
-    "https://github.com/Apurva1209-wq",
-    "https://linkedin.com/in/apurva-patil-147935289",
+    portfolioData.profile.contact.github,
+    portfolioData.profile.contact.linkedin,
   ],
   address: {
     "@type": "PostalAddress",
@@ -74,23 +67,10 @@ const jsonLd = {
     addressRegion: "Maharashtra",
     addressCountry: "India",
   },
-  alumniOf: [
-    {
-      "@type": "EducationalOrganization",
-      name: "KCES's Institute of Management and Research",
-    },
-  ],
-  knowsAbout: [
-    "ASP.NET Core",
-    "C#",
-    "React.js",
-    "Next.js",
-    "Node.js",
-    "MERN Stack",
-    "TypeScript",
-    "Three.js",
-    "Generative AI",
-  ],
+  alumniOf: portfolioData.education.map((edu) => ({
+    "@type": "EducationalOrganization",
+    name: edu.institution,
+  })),
 };
 
 export default function RootLayout({
@@ -99,7 +79,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -107,41 +87,33 @@ export default function RootLayout({
           href="https://fonts.gstatic.com"
           crossOrigin="anonymous"
         />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="font-body antialiased bg-bg text-text selection:bg-accent-soft selection:text-text relative min-h-screen">
-        <ThemeProvider>
-          <ScrollProvider>
-            {/* Subtle Noise Texture on Background Only */}
-            <div
-              className="bg-grain-subtle fixed inset-0 pointer-events-none -z-10"
-              aria-hidden="true"
-            />
+      <body className="font-body antialiased bg-[#040714] text-slate-50 relative min-h-screen overflow-x-hidden">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[10001] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-cyan-500 focus:text-slate-950 focus:font-mono focus:text-xs"
+        >
+          Skip to main content
+        </a>
 
-            {/* Subtle Dot Pattern */}
-            <div
-              className="bg-dots fixed inset-0 pointer-events-none -z-10 opacity-40 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"
-              aria-hidden="true"
-            />
+        <ScrollProvider>
+          <SpatialCanvasHost />
+          <CustomCursor />
+          <Preloader />
+          <Navbar />
 
-            {/* Custom Interactive Subtle Peach Cursor */}
-            <CustomCursor />
-
-            {/* Minimal Under 1.2s Preloader */}
-            <Preloader />
-
-            {/* Sticky Clean Navbar */}
-            <Navbar />
-
-            {/* Main Page Content */}
-            <main id="main-content" className="relative z-10 w-full">
-              {children}
-            </main>
-          </ScrollProvider>
-        </ThemeProvider>
+          <main id="main-content" className="relative z-10 w-full">
+            {children}
+          </main>
+        </ScrollProvider>
       </body>
     </html>
   );

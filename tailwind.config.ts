@@ -10,14 +10,18 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        paper: "var(--paper)",
-        "paper-2": "var(--paper-2)",
-        ink: "var(--ink)",
-        "ink-2": "var(--ink-2)",
-        peach: {
-          DEFAULT: "var(--peach)",
-          soft: "var(--peach-soft)",
-          coral: "var(--coral)",
+        void: "#040714",
+        abyss: "#070B1E",
+        nebula: "#0B112B",
+        violet: {
+          electric: "#8B5CF6",
+          glow: "#A78BFA",
+          deep: "#5B21B6",
+        },
+        cyan: {
+          electric: "#22D3EE",
+          glow: "#67E8F9",
+          deep: "#0891B2",
         },
         bg: "var(--bg)",
         surface: "var(--surface)",
@@ -27,13 +31,13 @@ const config: Config = {
         muted: "var(--muted)",
         accent: {
           DEFAULT: "var(--accent)",
+          secondary: "var(--accent-secondary)",
           soft: "var(--accent-soft)",
-          ink: "var(--accent-ink)",
         },
       },
       fontFamily: {
-        display: ["var(--font-display)", "Georgia", "serif"],
-        body: ["var(--font-body)", "sans-serif"],
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        body: ["var(--font-body)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "monospace"],
       },
       maxWidth: {
@@ -41,10 +45,9 @@ const config: Config = {
         prose: "62ch",
       },
       boxShadow: {
-        offset: "8px 8px 0px 0px rgba(255, 159, 122, 0.8)",
-        "offset-dark": "8px 8px 0px 0px rgba(20, 17, 15, 0.9)",
-        soft: "0 10px 30px -4px rgba(20, 17, 15, 0.06)",
-        elevated: "0 20px 45px -8px rgba(20, 17, 15, 0.12)",
+        "glow-violet": "0 0 36px -6px rgba(139, 92, 246, 0.45)",
+        "glow-cyan": "0 0 36px -6px rgba(34, 211, 238, 0.4)",
+        glass: "0 18px 50px -12px rgba(2, 5, 18, 0.75)",
       },
     },
   },

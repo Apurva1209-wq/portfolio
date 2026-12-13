@@ -18,27 +18,24 @@ export default async function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#0B0B0D",
+          backgroundColor: "#040714",
           padding: "60px 80px",
           fontFamily: "sans-serif",
           position: "relative",
         }}
       >
-        {/* Peach Radial Glow in Corner */}
         <div
           style={{
             position: "absolute",
-            top: "-150px",
-            right: "-150px",
-            width: "600px",
-            height: "600px",
+            top: "-180px",
+            right: "-140px",
+            width: "620px",
+            height: "620px",
             borderRadius: "50%",
             background:
-              "radial-gradient(circle, rgba(255, 184, 154, 0.25) 0%, rgba(11, 11, 13, 0) 70%)",
+              "radial-gradient(circle, rgba(139, 92, 246, 0.38) 0%, rgba(34, 211, 238, 0.14) 45%, rgba(4, 7, 20, 0) 72%)",
           }}
         />
-
-        {/* Top Header */}
         <div
           style={{
             display: "flex",
@@ -51,7 +48,7 @@ export default async function Image() {
               display: "flex",
               alignItems: "center",
               gap: "12px",
-              color: "#FFB89A",
+              color: "#22D3EE",
               fontSize: "20px",
               letterSpacing: "3px",
               textTransform: "uppercase",
@@ -63,7 +60,7 @@ export default async function Image() {
                 width: "10px",
                 height: "10px",
                 borderRadius: "50%",
-                backgroundColor: "#FFB89A",
+                backgroundColor: "#22D3EE",
               }}
             />
             <span>Apurva Patil</span>
@@ -71,7 +68,7 @@ export default async function Image() {
           <div
             style={{
               fontSize: "18px",
-              color: "#8C8680",
+              color: "#94A3B8",
               fontFamily: "monospace",
               letterSpacing: "2px",
             }}
@@ -80,20 +77,13 @@ export default async function Image() {
           </div>
         </div>
 
-        {/* Center Main Title */}
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: "16px",
-          }}
-        >
+        <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           <div
             style={{
-              fontSize: "64px",
+              fontSize: "68px",
               fontWeight: 800,
-              color: "#EDE6E0",
-              lineHeight: 1.1,
+              color: "#F8FAFC",
+              lineHeight: 1.08,
               letterSpacing: "-2px",
             }}
           >
@@ -101,39 +91,37 @@ export default async function Image() {
           </div>
           <div
             style={{
-              fontSize: "36px",
-              color: "#FFB89A",
+              fontSize: "34px",
+              color: "#A78BFA",
               fontWeight: 600,
-              letterSpacing: "-0.5px",
             }}
           >
             ASP.NET Core • React • Next.js • Node.js • Three.js
           </div>
         </div>
 
-        {/* Bottom Details */}
         <div
           style={{
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "1px solid rgba(255, 255, 255, 0.1)",
+            borderTop: "1px solid rgba(148, 163, 184, 0.2)",
             paddingTop: "24px",
           }}
         >
           <div
             style={{
               fontSize: "18px",
-              color: "#8C8680",
+              color: "#94A3B8",
               fontFamily: "monospace",
             }}
           >
-            Craft, Performance & Immersive Web Engineering
+            Interactive 3D Portfolio & Web Engineering
           </div>
           <div
             style={{
               fontSize: "18px",
-              color: "#FFD3BD",
+              color: "#22D3EE",
               fontFamily: "monospace",
             }}
           >
@@ -142,8 +130,6 @@ export default async function Image() {
         </div>
       </div>
     ),
-    {
-      ...size,
-    }
+    { ...size }
   );
 }

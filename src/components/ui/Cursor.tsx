@@ -13,7 +13,7 @@ export function CustomCursor() {
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
 
-  const springConfig = { damping: 28, stiffness: 350, mass: 0.3 };
+  const springConfig = { damping: 26, stiffness: 360, mass: 0.3 };
   const ringX = useSpring(mouseX, springConfig);
   const ringY = useSpring(mouseY, springConfig);
 
@@ -26,7 +26,7 @@ export function CustomCursor() {
     const handleMouseMove = (e: MouseEvent) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
-      if (!isVisible) setIsVisible(true);
+      setIsVisible(true);
     };
 
     const handleMouseLeave = () => setIsVisible(false);
@@ -35,14 +35,10 @@ export function CustomCursor() {
     const handlePointerOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
       if (!target) return;
-      const clickable =
-        target.closest("a") ||
-        target.closest("button") ||
-        target.closest("input") ||
-        target.closest("textarea") ||
-        target.closest("[role='button']") ||
-        target.closest(".interactive-hover");
-      setIsInteractive(!!clickable);
+      const clickable = target.closest(
+        "a, button, input, textarea, [role='button'], .interactive-hover"
+      );
+      setIsInteractive(Boolean(clickable));
     };
 
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
@@ -56,7 +52,7 @@ export function CustomCursor() {
       document.removeEventListener("mouseenter", handleMouseEnter);
       document.removeEventListener("mouseover", handlePointerOver);
     };
-  }, [isVisible, mouseX, mouseY]);
+  }, [mouseX, mouseY]);
 
   if (isTouch || reducedMotion || !isVisible) {
     return null;
@@ -64,22 +60,22 @@ export function CustomCursor() {
 
   return (
     <>
-      {/* Center peach dot */}
       <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-[9999] rounded-full bg-coral"
+        aria-hidden="true"
+        className="fixed top-0 left-0 pointer-events-none z-[9999] rounded-full bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.9)]"
         style={{
           x: mouseX,
           y: mouseY,
           translateX: "-50%",
           translateY: "-50%",
-          width: 5,
-          height: 5,
+          width: 6,
+          height: 6,
         }}
       />
 
-      {/* Trailing ring that grows only over interactive elements */}
       <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-[9998] rounded-full border border-coral/60"
+        aria-hidden="true"
+        className="fixed top-0 left-0 pointer-events-none z-[9998] rounded-full border"
         style={{
           x: ringX,
           y: ringY,
@@ -87,10 +83,14 @@ export function CustomCursor() {
           translateY: "-50%",
         }}
         animate={{
-          width: isInteractive ? 38 : 18,
-          height: isInteractive ? 38 : 18,
-          borderColor: isInteractive ? "rgba(232, 112, 74, 0.85)" : "rgba(232, 112, 74, 0.35)",
-          backgroundColor: isInteractive ? "rgba(255, 159, 122, 0.12)" : "transparent",
+          width: isInteractive ? 42 : 22,
+          height: isInteractive ? 42 : 22,
+          borderColor: isInteractive
+            ? "rgba(34, 211, 238, 0.85)"
+            : "rgba(139, 92, 246, 0.55)",
+          backgroundColor: isInteractive
+            ? "rgba(139, 92, 246, 0.14)"
+            : "transparent",
         }}
         transition={{ duration: 0.18, ease: "easeOut" }}
       />
