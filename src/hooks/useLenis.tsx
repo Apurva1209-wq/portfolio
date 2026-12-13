@@ -1,6 +1,13 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useRef, useState } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -10,14 +17,16 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
+type ScrollListener = (progress: number) => void;
+
 interface LenisContextType {
   lenis: Lenis | null;
   scrollTo: (
     target: string | HTMLElement,
     options?: { offset?: number; duration?: number }
   ) => void;
-  scrollProgress: number;
   scrollProgressRef: React.MutableRefObject<number>;
+  subscribeScrollProgress: (listener: ScrollListener) => () => void;
 }
 
 const fallbackProgressRef = { current: 0 };
@@ -25,15 +34,23 @@ const fallbackProgressRef = { current: 0 };
 const LenisContext = createContext<LenisContextType>({
   lenis: null,
   scrollTo: () => {},
-  scrollProgress: 0,
   scrollProgressRef: fallbackProgressRef,
+  subscribeScrollProgress: () => () => {},
 });
 
 export function ScrollProvider({ children }: { children: React.ReactNode }) {
   const [lenisInstance, setLenisInstance] = useState<Lenis | null>(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const scrollProgressRef = useRef(0);
+  const listenersRef = useRef<Set<ScrollListener>>(new Set());
   const reducedMotion = useReducedMotion();
+
+  const subscribeScrollProgress = useCallback((listener: ScrollListener) => {
+    listenersRef.current.add(listener);
+    listener(scrollProgressRef.current);
+    return () => {
+      listenersRef.current.delete(listener);
+    };
+  }, []);
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -55,11 +72,12 @@ export function ScrollProvider({ children }: { children: React.ReactNode }) {
       );
       const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
       scrollProgressRef.current = progress;
-      setScrollProgress(progress);
+      listenersRef.current.forEach((listener) => listener(progress));
     };
 
     lenis.on("scroll", updateProgress);
     window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress, { passive: true });
     updateProgress();
 
     const tickerCallback = (time: number) => {
@@ -69,9 +87,16 @@ export function ScrollProvider({ children }: { children: React.ReactNode }) {
     gsap.ticker.add(tickerCallback);
     gsap.ticker.lagSmoothing(0);
 
+    const refreshTimer = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+      updateProgress();
+    }, 450);
+
     return () => {
+      window.clearTimeout(refreshTimer);
       gsap.ticker.remove(tickerCallback);
       window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
       lenis.destroy();
     };
   }, [reducedMotion]);
@@ -99,8 +124,8 @@ export function ScrollProvider({ children }: { children: React.ReactNode }) {
       value={{
         lenis: lenisInstance,
         scrollTo,
-        scrollProgress,
         scrollProgressRef,
+        subscribeScrollProgress,
       }}
     >
       {children}

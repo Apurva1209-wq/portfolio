@@ -17,10 +17,15 @@ const navLinks = [
 ];
 
 export function Navbar() {
-  const { scrollTo, scrollProgress } = useLenis();
+  const { scrollTo, subscribeScrollProgress } = useLenis();
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [activeSection, setActiveSection] = useState("hero");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    return subscribeScrollProgress(setScrollProgress);
+  }, [subscribeScrollProgress]);
 
   useEffect(() => {
     const handleScroll = () => {

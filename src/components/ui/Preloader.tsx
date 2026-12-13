@@ -10,17 +10,19 @@ export function Preloader() {
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    const timer = setTimeout(
-      () => {
-        setIsDone(true);
-      },
-      reducedMotion ? 150 : 950
-    );
+    if (reducedMotion) {
+      setIsDone(true);
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      setIsDone(true);
+    }, 600);
 
     return () => clearTimeout(timer);
   }, [reducedMotion]);
 
-  if (reducedMotion && isDone) return null;
+  if (reducedMotion) return null;
 
   return (
     <AnimatePresence>

@@ -3,8 +3,7 @@ import "./globals.css";
 import { portfolioData } from "@/data/portfolio";
 import { ScrollProvider } from "@/hooks/useLenis";
 import { CustomCursor } from "@/components/ui/Cursor";
-import { Navbar } from "@/components/ui/Navbar";
-import { Preloader } from "@/components/ui/Preloader";
+import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
 import { SpatialCanvasHost } from "@/components/three/SpatialCanvasHost";
 
 export const viewport: Viewport = {
@@ -22,7 +21,7 @@ export const metadata: Metadata = {
     ".NET Developer",
     "ASP.NET Core 8",
     "C#",
-    "Entity Framework Core",
+    "EF Core",
     "REST APIs",
     "SignalR",
     "MySQL",
@@ -108,8 +107,7 @@ export default function RootLayout({
         <ScrollProvider>
           <SpatialCanvasHost />
           <CustomCursor />
-          <Preloader />
-          <Navbar />
+          <ScrollProgressBar />
 
           <main id="main-content" className="relative z-10 w-full">
             {children}

@@ -2,7 +2,8 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { educationList } from "@/data/education";
+import { GraduationCap } from "lucide-react";
+import { portfolioData } from "@/data/portfolio";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 export function Education() {
@@ -11,60 +12,69 @@ export function Education() {
   return (
     <section
       id="education"
-      aria-label="Education Section"
-      className="py-24 sm:py-32 px-6 sm:px-10 max-w-content mx-auto bg-paper text-ink"
+      aria-label="Education"
+      className="relative py-16 sm:py-24 px-5 sm:px-8"
     >
-      <div className="mb-14">
-        <div className="font-mono text-xs uppercase tracking-[0.25em] text-coral font-semibold mb-2">
-          Folio Section // 05
-        </div>
-        <h2 className="font-display section-title text-ink font-normal tracking-tight">
-          Education
-        </h2>
-      </div>
+      <div className="max-w-content mx-auto space-y-10">
+        <motion.div
+          initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6 }}
+          className="space-y-3"
+        >
+          <div className="flex items-center gap-3">
+            <span className="h-[2px] w-8 bg-gradient-to-r from-violet-400 to-cyan-400" />
+            <span className="font-mono text-xs uppercase tracking-[0.24em] text-cyan-300">
+              Academic Background
+            </span>
+          </div>
+          <h2 className="font-display text-3xl sm:text-5xl font-bold text-slate-50">
+            <span className="text-gradient-electric">Education</span>
+          </h2>
+        </motion.div>
 
-      {/* Ledger Style: Large Years/Labels Left, Details Right, Thin Rules */}
-      <div className="border-t border-border divide-y divide-border">
-        {educationList.map((item, idx) => (
-          <motion.div
-            key={idx}
-            initial={reducedMotion ? false : { opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: idx * 0.1 }}
-            className="py-8 flex flex-col md:flex-row md:items-baseline justify-between gap-4 hover:bg-paper-2/40 px-3 -mx-3 rounded transition-colors"
-          >
-            {/* Left: Year / Period */}
-            <div className="md:w-1/3">
-              <span className="font-display text-3xl sm:text-4xl italic text-coral block font-medium">
-                {idx === 0 ? "2025 — 2027" : "2022 — 2025"}
-              </span>
-              <span className="font-mono text-xs text-muted uppercase tracking-wider block mt-1">
-                {item.status} • {item.timeline}
-              </span>
-            </div>
-
-            {/* Right: Degree & Institution Details */}
-            <div className="md:w-2/3">
-              <h3 className="font-display text-2xl sm:text-3xl font-bold text-ink mb-1">
-                {item.degree}
-              </h3>
-              <p className="text-base text-muted font-medium">
-                {item.institution}
-              </p>
-              {item.university && (
-                <p className="font-mono text-xs text-muted/80 mt-1">
-                  Affiliated with {item.university}
-                </p>
-              )}
-              {item.cgpa && (
-                <div className="inline-block mt-3 px-3 py-1 rounded bg-peach-soft text-ink font-mono text-xs font-semibold">
-                  Latest Reported CGPA: {item.cgpa}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {portfolioData.education.map((edu, idx) => (
+            <motion.div
+              key={edu.degree}
+              initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.55, delay: idx * 0.1 }}
+              className="glass-panel rounded-3xl p-7 sm:p-8 border border-violet-400/25 hover:border-cyan-400/45 transition-colors flex flex-col justify-between space-y-5"
+            >
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-cyan-300">
+                    <GraduationCap className="w-4 h-4" />
+                    {edu.status}
+                  </span>
+                  <span className="px-3 py-1 rounded-full bg-slate-900/80 border border-violet-400/30 font-mono text-xs text-violet-200">
+                    {edu.timeline}
+                  </span>
                 </div>
-              )}
-            </div>
-          </motion.div>
-        ))}
+
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-50">
+                  {edu.degree}
+                </h3>
+
+                <p className="font-body text-sm sm:text-base text-slate-300">
+                  {edu.institution}
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-slate-700/45 flex items-center justify-between">
+                <span className="font-mono text-xs uppercase tracking-wider text-slate-400">
+                  CGPA
+                </span>
+                <span className="font-display text-2xl font-bold text-gradient-electric">
+                  {edu.cgpa}
+                </span>
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );

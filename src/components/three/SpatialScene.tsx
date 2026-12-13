@@ -83,6 +83,7 @@ export default function SpatialScene({
 }) {
   const { scrollProgressRef } = useLenis();
   const pointerRef = useRef({ x: 0, y: 0 });
+  const [contextLost, setContextLost] = React.useState(false);
 
   useEffect(() => {
     const handlePointerMove = (e: PointerEvent) => {
@@ -95,6 +96,10 @@ export default function SpatialScene({
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     return () => window.removeEventListener("pointermove", handlePointerMove);
   }, []);
+
+  if (contextLost) {
+    return <SpatialBackdropFallback staticMode />;
+  }
 
   return (
     <WebGLErrorBoundary fallback={<SpatialBackdropFallback staticMode />}>
@@ -109,6 +114,16 @@ export default function SpatialScene({
             antialias: quality === "high",
             alpha: true,
             powerPreference: "high-performance",
+          }}
+          onCreated={({ gl }) => {
+            gl.domElement.addEventListener(
+              "webglcontextlost",
+              (event) => {
+                event.preventDefault();
+                setContextLost(true);
+              },
+              false
+            );
           }}
           style={{ background: "transparent" }}
         >

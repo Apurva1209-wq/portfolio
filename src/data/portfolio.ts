@@ -35,10 +35,9 @@ export interface SkillCategory {
 export interface EducationItem {
   degree: string;
   institution: string;
-  university?: string;
   status: string;
   timeline: string;
-  cgpa?: string;
+  cgpa: string;
 }
 
 export interface CertificationItem {
@@ -46,7 +45,6 @@ export interface CertificationItem {
   title: string;
   issuer: string;
   year: string;
-  notes?: string;
 }
 
 export interface AchievementItem {
@@ -58,7 +56,7 @@ export interface AchievementItem {
 
 export interface StatItem {
   value: string;
-  numericValue?: number;
+  numericValue: number;
   suffix?: string;
   decimals?: number;
   label: string;
@@ -69,14 +67,11 @@ export const portfolioData = {
     name: "Apurva Sunil Patil",
     initials: "AP",
     role: ".NET Developer | ASP.NET Core | C# | REST APIs | SQL",
-    shortRole: ".NET Developer",
-    location: "Kharghar, Navi Mumbai, Maharashtra, India",
+    location: "Kharghar, Navi Mumbai, India",
     availability: "Available to join within 30 days",
-    tagline:
-      "Building secure, scalable web applications with C#, ASP.NET Core 8, Entity Framework Core, and SQL.",
     summary:
-      ".NET Developer and MCA student (CGPA 9.45) with hands-on experience building secure, scalable web applications using C#, ASP.NET Core 8, Entity Framework Core and MySQL. Built a role-based system with JWT authentication, 18+ REST APIs, clean architecture and real-time features using SignalR, and improved query performance by 35%. Strong foundation in OOP, MVC, SQL optimization, Git and CI/CD pipelines, with team experience using Jira and Slack. Available to join within 30 days.",
-    photoUrl: "/images/apurva-profile.jpg",
+      ".NET Developer and MCA student (CGPA 9.45) building secure, scalable web apps with C#, ASP.NET Core 8, Entity Framework Core and MySQL. Built a role-based system with JWT, 18+ REST APIs, clean architecture and SignalR, and improved query performance by 35%. Strong in OOP, MVC, SQL optimization, Git and CI/CD, with Jira and Slack teamwork. Available to join within 30 days.",
+    photoUrl: "/images/apurva-profile.jpeg",
     resume: {
       localUrl: "/Apurva_Patil_Resume.pdf",
       viewUrl:
@@ -88,9 +83,9 @@ export const portfolioData = {
       email: "patilapurva1209@gmail.com",
       github: "https://github.com/Apurva1209-wq",
       linkedin: "https://linkedin.com/in/apurva-patil-147935289",
-      location: "Kharghar, Navi Mumbai, Maharashtra, India",
+      location: "Kharghar, Navi Mumbai, India",
       subheading:
-        "Open to .NET Developer and Full-Stack Software Engineering roles (available within 30 days). Feel free to reach out.",
+        "Available to join within 30 days. Reach out for .NET Developer, backend, or full-stack software engineering opportunities.",
     },
     stats: [
       {
@@ -103,13 +98,13 @@ export const portfolioData = {
         value: "35%",
         numericValue: 35,
         suffix: "%",
-        label: "Query Performance Improvement",
+        label: "Query Performance Gain",
       },
       {
         value: "9.45",
         numericValue: 9.45,
         decimals: 2,
-        label: "MCA CGPA (Year 1)",
+        label: "MCA CGPA",
       },
       {
         value: "100+",
@@ -122,7 +117,7 @@ export const portfolioData = {
       url: "https://apurvapatil.dev",
       title: "Apurva Sunil Patil | .NET Developer | ASP.NET Core | C# | SQL",
       description:
-        "Apurva Sunil Patil is a .NET Developer and MCA student (CGPA 9.45) specializing in C#, ASP.NET Core 8, Entity Framework Core, REST APIs, SignalR, MySQL, React.js, and Next.js.",
+        "Apurva Sunil Patil — .NET Developer and MCA student (CGPA 9.45) building secure, scalable web apps with C#, ASP.NET Core 8, Entity Framework Core, MySQL, SignalR, and React.",
     },
   },
 
@@ -135,16 +130,16 @@ export const portfolioData = {
     },
     {
       id: "dotnet",
-      name: ".NET Ecosystem",
-      description: "Enterprise backend frameworks, APIs, auth, and architecture",
+      name: ".NET",
+      description: "Backend frameworks, APIs, auth, and architecture",
       skills: [
         "ASP.NET Core 8",
         "Web API",
         "MVC",
-        "Entity Framework Core",
+        "EF Core",
         "LINQ",
         "Dependency Injection",
-        "JWT Authentication",
+        "JWT",
         "SignalR",
         "Clean Architecture",
       ],
@@ -152,31 +147,32 @@ export const portfolioData = {
     {
       id: "databases",
       name: "Databases",
-      description: "Relational and NoSQL modeling and query tuning",
+      description: "Relational and NoSQL data stores and optimization",
       skills: ["MySQL", "Oracle SQL", "MongoDB", "SQL Query Optimization"],
     },
     {
       id: "frontend",
       name: "Frontend",
-      description: "Modern responsive UI development",
+      description: "Responsive UI engineering",
       skills: ["React.js", "Next.js", "HTML5", "CSS3", "Tailwind CSS"],
     },
     {
       id: "cloud-devops",
-      name: "Cloud / DevOps",
-      description: "Version control, automation, cloud foundations, and delivery",
+      name: "Cloud/DevOps",
+      description: "Version control, CI/CD, cloud, and delivery",
       skills: [
         "Git",
         "GitHub",
         "CI/CD",
         "Oracle Cloud Infrastructure",
-        "Deployment and Debugging",
+        "Deployment",
+        "Debugging",
       ],
     },
     {
       id: "tools",
       name: "Tools",
-      description: "IDEs, API testing, and team collaboration",
+      description: "IDEs, API testing, and collaboration workflows",
       skills: ["Visual Studio", "VS Code", "Postman", "Jira", "Slack", "Zoho Mail"],
     },
     {
@@ -193,14 +189,10 @@ export const portfolioData = {
     {
       id: "core-cs",
       name: "Core CS",
-      description: "Foundational engineering principles",
-      skills: [
-        "Data Structures and Algorithms",
-        "OOP",
-        "RESTful API Design",
-      ],
+      description: "Foundational computer science and API principles",
+      skills: ["DSA", "OOP", "RESTful API Design"],
     },
-  ] satisfies SkillCategory[],
+  ] as SkillCategory[],
 
   experiences: [
     {
@@ -213,17 +205,16 @@ export const portfolioData = {
       technologies: [
         "REST APIs",
         "IntelliSTEM",
-        "Git / GitHub",
+        "Git",
         "CI/CD",
         "Jira",
         "Slack",
         "Zoho Mail",
       ],
       responsibilities: [
-        "Building REST APIs, database models, and reusable front-end components for the IntelliSTEM platform.",
-        "Working with Git/GitHub and CI/CD workflows.",
-        "Debugging issues across environments.",
-        "Collaborating with the team using Jira, Slack, and Zoho Mail.",
+        "IntelliSTEM platform REST APIs, database models and reusable components.",
+        "Git, CI/CD and debugging across environments.",
+        "Team collaboration via Jira, Slack and Zoho Mail.",
       ],
     },
     {
@@ -234,7 +225,7 @@ export const portfolioData = {
       current: false,
       technologies: ["SEO", "Structured Metadata", "Web Optimization"],
       responsibilities: [
-        "Delivered 20% more organic traffic through SEO improvements and structured metadata.",
+        "20% more organic traffic through SEO and structured metadata.",
       ],
     },
     {
@@ -244,12 +235,12 @@ export const portfolioData = {
       location: "Bengaluru",
       period: "Nov 2023 - Jan 2024",
       current: false,
-      technologies: ["Python", "Data Preprocessing", "AI Models"],
+      technologies: ["Python", "Data Preprocessing", "Basic Models"],
       responsibilities: [
-        "Built Python mini applications with data preprocessing and basic models.",
+        "Python mini apps, data preprocessing and basic models.",
       ],
     },
-  ] satisfies ExperienceItem[],
+  ] as ExperienceItem[],
 
   projects: [
     {
@@ -259,7 +250,7 @@ export const portfolioData = {
       category: "Featured • .NET Full Stack",
       featured: true,
       description:
-        "Secure role-based lawyer management system built with clean architecture, 18+ REST APIs, optimized SQL queries, and real-time updates.",
+        "Role-based lawyer management system featuring clean architecture, 18+ REST APIs, 35% better SQL query performance, and real-time SignalR updates.",
       technologies: [
         "ASP.NET Core 8",
         "C#",
@@ -269,10 +260,10 @@ export const portfolioData = {
         "SignalR",
       ],
       highlights: [
-        "Secure role-based authentication and authorization with JWT",
-        "18+ REST APIs structured with Clean Architecture",
-        "Optimized SQL queries, improving performance by 35% and reducing response time",
-        "Real-time updates powered by SignalR",
+        "Role-based security with JWT authentication & authorization",
+        "18+ REST APIs built with Clean Architecture",
+        "35% better query performance through SQL optimization",
+        "Real-time updates with SignalR",
       ],
     },
     {
@@ -281,12 +272,12 @@ export const portfolioData = {
       title: "Shri Balaji Agency Web Platform",
       category: "MERN Full Stack",
       description:
-        "Full-stack web application with modular architecture, concurrent-ready REST APIs, faster page loads, and SEO-driven engagement.",
+        "Modular full-stack web platform with optimized APIs, 25% faster page loads, and improved engagement through SEO and structured metadata.",
       technologies: ["React.js", "Node.js", "Express.js", "MongoDB"],
       highlights: [
-        "Modular architecture and REST APIs optimized for concurrent users",
+        "Modular full-stack app with optimized APIs",
         "25% faster page loads",
-        "Improved engagement through SEO and structured metadata",
+        "Better engagement through SEO and structured metadata",
       ],
     },
     {
@@ -295,16 +286,16 @@ export const portfolioData = {
       title: "AI Text-to-Image Generator",
       category: "Generative AI",
       description:
-        "Prompt-driven image generation application integrating third-party AI APIs with structured workflows and error handling.",
+        "Third-party AI API integration for prompt-driven image generation with structured workflows and error handling.",
       technologies: ["Python", "REST APIs", "JavaScript"],
       highlights: [
-        "Third-party AI API integration for prompt-driven image generation",
-        "Structured request/response workflows and robust error handling",
+        "Third-party AI API integration",
+        "Structured workflows and error handling",
       ],
     },
   ] as ProjectItem[],
 
-  // Preserved from prior workspace data pending user confirmation before removal
+  // Preserved from prior workspace data pending explicit user confirmation before removal
   legacyProjects: [
     {
       id: "intellistem",
@@ -371,15 +362,14 @@ export const portfolioData = {
   achievements: [
     {
       id: "inova-2025",
-      title: "1st Rank — Thinker Tank & Poster Presentation",
-      description: "Secured 1st Rank at iNova 2025.",
+      title: "1st Rank, Thinker Tank and Poster Presentation",
+      description: "iNova 2025",
       highlight: true,
     },
     {
       id: "dsa-100",
       title: "100+ DSA Problems Solved",
-      description:
-        "Solved 100+ Data Structures and Algorithms problems on LeetCode and HackerRank.",
+      description: "LeetCode and HackerRank",
     },
   ] as AchievementItem[],
 };

@@ -1,118 +1,161 @@
 "use client";
 
-import React, { useRef } from "react";
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
-import { experiences } from "@/data/experience";
+import React, { useEffect, useRef } from "react";
+import { motion } from "framer-motion";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Briefcase, Calendar, MapPin } from "lucide-react";
+import { portfolioData } from "@/data/portfolio";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 export function Experience() {
-  const containerRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const lineRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start 0.85", "end 0.4"],
-  });
+  useEffect(() => {
+    if (reducedMotion || !sectionRef.current || !lineRef.current) return;
 
-  const lineHeight = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 30,
-  });
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        lineRef.current,
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 65%",
+            end: "bottom 75%",
+            scrub: true,
+          },
+        }
+      );
+    }, sectionRef);
 
-  const scaleY = useTransform(lineHeight, [0, 1], [0, 1]);
+    return () => ctx.revert();
+  }, [reducedMotion]);
 
   return (
     <section
       id="experience"
-      aria-label="Work Experience Section"
-      className="py-24 sm:py-32 px-6 sm:px-10 max-w-content mx-auto bg-paper text-ink"
+      ref={sectionRef}
+      aria-label="Work Experience"
+      className="relative py-16 sm:py-24 px-5 sm:px-8"
     >
-      <div className="mb-14">
-        <div className="font-mono text-xs uppercase tracking-[0.25em] text-coral font-semibold mb-2">
-          Folio Section // 03
-        </div>
-        <h2 className="font-display section-title text-ink font-normal tracking-tight">
-          Work Experience
-        </h2>
-      </div>
+      <div className="max-w-content mx-auto space-y-12">
+        <motion.div
+          initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6 }}
+          className="space-y-3"
+        >
+          <div className="flex items-center gap-3">
+            <span className="h-[2px] w-8 bg-gradient-to-r from-violet-400 to-cyan-400" />
+            <span className="font-mono text-xs uppercase tracking-[0.24em] text-cyan-300">
+              Career Trajectory
+            </span>
+          </div>
+          <h2 className="font-display text-3xl sm:text-5xl font-bold text-slate-50">
+            Work <span className="text-gradient-electric">Experience</span>
+          </h2>
+        </motion.div>
 
-      <div ref={containerRef} className="relative max-w-4xl pl-8 sm:pl-12 mt-10">
-        {/* Vertical Line that Draws on Scroll */}
-        <div className="absolute left-0 top-3 bottom-0 w-[2px] bg-border origin-top">
-          <motion.div
-            style={{ scaleY: reducedMotion ? 1 : scaleY }}
-            className="w-full h-full bg-coral origin-top"
+        {/* Scroll-Drawn Glowing Timeline */}
+        <div className="relative pl-8 sm:pl-12 space-y-8">
+          {/* Background track */}
+          <div
+            aria-hidden="true"
+            className="absolute left-[11px] sm:left-[15px] top-2 bottom-2 w-[2px] bg-slate-800/80 rounded-full"
           />
-        </div>
 
-        {experiences.map((exp) => (
-          <div key={exp.id} className="relative pb-8">
-            {/* Timeline Dot */}
-            <div className="absolute -left-[37px] sm:-left-[53px] top-1.5 w-4 h-4 rounded-full border-2 border-coral bg-paper" />
+          {/* Glowing animated line that draws on scroll */}
+          <div
+            ref={lineRef}
+            aria-hidden="true"
+            style={{
+              transformOrigin: "top center",
+              transform: reducedMotion ? "scaleY(1)" : "scaleY(0)",
+            }}
+            className="absolute left-[11px] sm:left-[15px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-cyan-400 via-violet-500 to-cyan-400 shadow-[0_0_16px_rgba(34,211,238,0.8)] rounded-full"
+          />
 
-            <div className="space-y-6">
-              {/* Entry Header */}
-              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-border pb-4">
-                <div>
-                  <span className="font-mono text-xs uppercase tracking-widest text-coral font-semibold block mb-1">
-                    {exp.period} • Navi Mumbai, India
-                  </span>
-                  <h3 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-ink">
-                    {exp.role}
-                  </h3>
-                  <a
-                    href={exp.companyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-base sm:text-lg font-medium text-muted hover:text-coral transition-colors mt-1 underline underline-offset-4"
-                  >
-                    <span>{exp.company}</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </a>
+          {portfolioData.experiences.map((exp, idx) => (
+            <motion.div
+              key={exp.id}
+              initial={reducedMotion ? false : { opacity: 0, x: -16 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.55, delay: idx * 0.08 }}
+              className="relative"
+            >
+              {/* Timeline glowing node */}
+              <span
+                aria-hidden="true"
+                className={`absolute -left-[28px] sm:-left-[40px] top-6 w-4 h-4 rounded-full border-2 ${
+                  exp.current
+                    ? "bg-cyan-400 border-slate-950 shadow-[0_0_18px_#22D3EE]"
+                    : "bg-violet-500 border-slate-950 shadow-[0_0_14px_#8B5CF6]"
+                }`}
+              />
+
+              <div className="glass-panel rounded-3xl p-6 sm:p-8 border border-violet-400/25 hover:border-cyan-400/45 transition-colors space-y-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-cyan-300 mb-1">
+                      <Briefcase className="w-3.5 h-3.5" />
+                      <span>{exp.current ? "Current Role" : "Internship / Training"}</span>
+                    </div>
+                    <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-50">
+                      {exp.role}
+                    </h3>
+                    <p className="font-body text-sm sm:text-base text-violet-200 font-medium mt-0.5">
+                      {exp.company}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-col sm:items-end gap-1 text-xs font-mono text-slate-300">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/80 border border-cyan-400/30 text-cyan-200">
+                      <Calendar className="w-3 h-3" />
+                      {exp.period}
+                    </span>
+                    {exp.location && (
+                      <span className="inline-flex items-center gap-1 text-slate-400">
+                        <MapPin className="w-3 h-3 text-violet-400" />
+                        {exp.location}
+                      </span>
+                    )}
+                  </div>
                 </div>
 
-                <div className="font-mono text-xs px-3 py-1 rounded-full border border-border bg-paper-2 text-ink">
-                  Active Trainee
-                </div>
-              </div>
-
-              {/* Staggered Bullet Points */}
-              <div className="space-y-3 pt-2">
-                <span className="font-mono text-xs uppercase tracking-wider text-muted block mb-3">
-                  Scope of Work & Technical Contributions:
-                </span>
-                <ul className="space-y-2.5 text-base sm:text-lg text-ink/90">
-                  {exp.responsibilities.map((resp, rIdx) => (
-                    <motion.li
-                      key={rIdx}
-                      initial={reducedMotion ? false : { opacity: 0, x: -10 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.4, delay: rIdx * 0.08 }}
-                      className="flex items-start gap-3"
-                    >
-                      <span className="text-coral font-bold mt-1 shrink-0">✦</span>
-                      <span>{resp}</span>
-                    </motion.li>
+                <ul className="space-y-2 text-sm sm:text-base text-slate-300">
+                  {exp.responsibilities.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-2.5 shrink-0" />
+                      <span>{item}</span>
+                    </li>
                   ))}
                 </ul>
-              </div>
 
-              {/* Technologies Utilized */}
-              <div className="pt-4 flex flex-wrap gap-2">
-                {exp.technologies.map((tech, tIdx) => (
-                  <span
-                    key={tIdx}
-                    className="px-3 py-1 rounded-md text-xs font-mono bg-paper-2 border border-border text-ink"
-                  >
-                    {tech}
-                  </span>
-                ))}
+                <div className="flex flex-wrap gap-2 pt-2">
+                  {exp.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2.5 py-1 rounded-lg bg-[#040714]/75 border border-violet-400/25 text-xs font-mono text-slate-200"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
-          </div>
-        ))}
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );

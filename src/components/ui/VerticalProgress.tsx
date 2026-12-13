@@ -16,8 +16,13 @@ const sections = [
 ];
 
 export function VerticalProgress() {
-  const { scrollTo, scrollProgress } = useLenis();
+  const { scrollTo, subscribeScrollProgress } = useLenis();
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [activeId, setActiveId] = useState("hero");
+
+  useEffect(() => {
+    return subscribeScrollProgress(setScrollProgress);
+  }, [subscribeScrollProgress]);
 
   useEffect(() => {
     const handleScroll = () => {

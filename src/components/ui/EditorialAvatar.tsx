@@ -57,8 +57,8 @@ export function EditorialAvatar({
       {!imgError ? (
         <div className="w-full h-full relative">
           <Image
-            src="/images/apurva-profile.jpg"
-            alt="Apurva Patil, Full Stack Developer"
+            src="/images/apurva-profile.jpeg"
+            alt="Apurva Sunil Patil, .NET Developer"
             fill
             priority={priority}
             onError={() => setImgError(true)}
@@ -87,7 +87,7 @@ export function EditorialAvatar({
           </div>
 
           <div className="w-full text-center py-2 px-3 rounded-lg border border-coral/30 bg-paper/90 text-[10px] font-mono text-coral font-medium">
-            Place photo at: public/images/apurva-profile.jpg
+            Photo path: public/images/apurva-profile.jpeg
           </div>
         </div>
       )}

@@ -2,7 +2,8 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { certifications, achievements } from "@/data/certifications";
+import { Award, Trophy } from "lucide-react";
+import { portfolioData } from "@/data/portfolio";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 export function Achievements() {
@@ -10,91 +11,99 @@ export function Achievements() {
 
   return (
     <section
-      id="achievements"
-      aria-label="Certifications & Achievements Section"
-      className="py-24 sm:py-32 px-6 sm:px-10 max-w-content mx-auto bg-paper text-ink border-t border-border"
+      id="credentials"
+      aria-label="Certifications and Achievements"
+      className="relative py-16 sm:py-24 px-5 sm:px-8"
     >
-      <div className="mb-14">
-        <div className="font-mono text-xs uppercase tracking-[0.25em] text-coral font-semibold mb-2">
-          Folio Section // 06
-        </div>
-        <h2 className="font-display section-title text-ink font-normal tracking-tight">
-          Honors & Certifications
-        </h2>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-        {/* Left Column: Certifications Ledger (C1, C2...) */}
-        <div>
-          <div className="text-xs font-mono uppercase tracking-[0.2em] text-coral font-semibold mb-6">
-            [ Professional Certifications ]
+      <div className="max-w-content mx-auto space-y-10">
+        <motion.div
+          initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6 }}
+          className="space-y-3"
+        >
+          <div className="flex items-center gap-3">
+            <span className="h-[2px] w-8 bg-gradient-to-r from-violet-400 to-cyan-400" />
+            <span className="font-mono text-xs uppercase tracking-[0.24em] text-cyan-300">
+              Verified Milestones
+            </span>
           </div>
+          <h2 className="font-display text-3xl sm:text-5xl font-bold text-slate-50">
+            Certifications &amp;{" "}
+            <span className="text-gradient-electric">Achievements</span>
+          </h2>
+        </motion.div>
 
-          <div className="border-t border-border divide-y divide-border">
-            {certifications.map((cert, idx) => (
-              <motion.div
-                key={cert.id}
-                initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: idx * 0.08 }}
-                className="py-5 flex items-start gap-4 hover:bg-paper-2/40 px-2 rounded transition-colors"
-              >
-                <span className="font-mono text-xs font-bold text-coral shrink-0 pt-1">
-                  C0{idx + 1}
-                </span>
-                <div>
-                  <h4 className="font-display text-xl sm:text-2xl font-bold text-ink">
-                    {cert.title}
-                  </h4>
-                  <p className="font-mono text-xs text-muted mt-1">
-                    {cert.issuer}
-                  </p>
-                  {cert.notes && (
-                    <p className="font-mono text-xs text-coral mt-1.5 italic">
-                      {cert.notes}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Certifications */}
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55 }}
+            className="glass-panel rounded-3xl p-7 sm:p-8 border border-violet-400/25 space-y-5"
+          >
+            <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em] text-cyan-300">
+              <Award className="w-4 h-4" />
+              <span>Certifications</span>
+            </div>
+
+            <div className="space-y-4">
+              {portfolioData.certifications.map((cert) => (
+                <div
+                  key={cert.id}
+                  className="p-4 rounded-2xl bg-[#040714]/65 border border-slate-700/45 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                >
+                  <div>
+                    <h3 className="font-display text-base sm:text-lg font-semibold text-slate-50">
+                      {cert.title}
+                    </h3>
+                    <p className="font-body text-xs sm:text-sm text-slate-400 mt-0.5">
+                      {cert.issuer}
                     </p>
-                  )}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-
-        {/* Right Column: Achievements Ledger (A1, A2...) */}
-        <div>
-          <div className="text-xs font-mono uppercase tracking-[0.2em] text-coral font-semibold mb-6">
-            [ Key Achievements ]
-          </div>
-
-          <div className="border-t border-border divide-y divide-border">
-            {achievements.map((ach, idx) => (
-              <motion.div
-                key={ach.id}
-                initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: idx * 0.08 }}
-                className={`py-5 px-3 rounded transition-colors flex items-start gap-4 ${
-                  ach.highlight
-                    ? "bg-peach-soft/80 border border-peach/50"
-                    : "hover:bg-paper-2/40"
-                }`}
-              >
-                <span className="font-mono text-xs font-bold text-coral shrink-0 pt-1">
-                  A0{idx + 1}
-                </span>
-                <div>
-                  <h4 className="font-display text-lg sm:text-xl font-bold text-ink">
-                    {ach.description}
-                  </h4>
-                  <span className="inline-block mt-1 font-mono text-[11px] uppercase tracking-wider text-muted font-medium">
-                    {ach.title}
+                  </div>
+                  <span className="self-start sm:self-center px-3 py-1 rounded-full bg-violet-500/15 border border-violet-400/35 font-mono text-xs text-violet-200 shrink-0">
+                    {cert.year}
                   </span>
                 </div>
-              </motion.div>
-            ))}
-          </div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Achievements */}
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, delay: 0.08 }}
+            className="glass-panel rounded-3xl p-7 sm:p-8 border border-cyan-400/25 space-y-5"
+          >
+            <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em] text-violet-300">
+              <Trophy className="w-4 h-4 text-cyan-300" />
+              <span>Achievements</span>
+            </div>
+
+            <div className="space-y-4">
+              {portfolioData.achievements.map((ach) => (
+                <div
+                  key={ach.id}
+                  className={`p-4 rounded-2xl border ${
+                    ach.highlight
+                      ? "bg-gradient-to-r from-violet-950/60 to-cyan-950/40 border-cyan-400/35"
+                      : "bg-[#040714]/65 border-slate-700/45"
+                  }`}
+                >
+                  <h3 className="font-display text-base sm:text-lg font-semibold text-slate-50">
+                    {ach.title}
+                  </h3>
+                  <p className="font-body text-xs sm:text-sm text-slate-300 mt-1">
+                    {ach.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

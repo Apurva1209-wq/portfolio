@@ -81,10 +81,10 @@ body {
 }
 
 .glass-pill {
-  background: rgba(11, 17, 43, 0.66);
+  background: rgba(11, 17, 43, 0.78);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(139, 92, 246, 0.28);
+  border: 1px solid rgba(139, 92, 246, 0.34);
 }
 
 /* Text gradient accent */

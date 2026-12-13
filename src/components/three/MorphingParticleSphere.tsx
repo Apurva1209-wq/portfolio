@@ -19,6 +19,9 @@ const VERTEX_SHADER = /* glsl */ `
   uniform float uPixelRatio;
   uniform float uPointSize;
 
+  attribute vec3 aShapeB;
+  attribute vec3 aShapeC;
+  attribute vec3 aShapeD;
   attribute float aSeed;
   attribute float aLayer;
 
@@ -26,32 +29,38 @@ const VERTEX_SHADER = /* glsl */ `
   varying float vAlpha;
 
   void main() {
-    vec3 pos = position;
-    vec3 dir = normalize(pos);
+    // Smoothly morph between 4 distinct 3D formations across page scroll
+    float s1 = smoothstep(0.06, 0.36, uScroll);
+    float s2 = smoothstep(0.38, 0.68, uScroll);
+    float s3 = smoothstep(0.70, 0.96, uScroll);
 
-    // Multi-frequency harmonic morphing wave across the sphere
-    float wave1 = sin(pos.x * 2.4 + uTime * 1.15 + aSeed * 6.2831);
-    float wave2 = cos(pos.y * 2.8 - uTime * 0.95 + pos.z * 1.9);
-    float wave3 = sin(pos.z * 3.1 + uTime * 1.4 - pos.x * 1.5);
+    vec3 basePos = mix(position, aShapeB, s1);
+    basePos = mix(basePos, aShapeC, s2);
+    basePos = mix(basePos, aShapeD, s3);
+
+    vec3 dir = normalize(basePos + vec3(0.0001));
+
+    // Organic harmonic breathing wave
+    float wave1 = sin(basePos.x * 2.1 + uTime * 1.1 + aSeed * 6.2831);
+    float wave2 = cos(basePos.y * 2.4 - uTime * 0.9 + basePos.z * 1.6);
+    float wave3 = sin(basePos.z * 2.7 + uTime * 1.3 - basePos.x * 1.4);
     float morph = (wave1 * 0.45 + wave2 * 0.35 + wave3 * 0.2) * (0.14 + aLayer * 0.08);
 
-    // Mouse-reactive magnetic field perturbation
-    vec3 mouseDir = normalize(vec3(uMouse.x * 1.4, uMouse.y * 1.4, 0.9));
+    // Mouse-reactive magnetic ripple
+    vec3 mouseDir = normalize(vec3(uMouse.x * 1.35, uMouse.y * 1.35, 0.95));
     float mouseAlignment = max(0.0, dot(dir, mouseDir));
-    float mousePulse = pow(mouseAlignment, 3.0) * 0.34;
+    float mousePulse = pow(mouseAlignment, 3.0) * 0.32;
 
-    // Gentle scroll-driven dispersion during fly-through
-    float expand = 1.0 + uScroll * (0.35 + aLayer * 0.45);
-    vec3 displaced = dir * (length(pos) * expand + morph + mousePulse);
+    vec3 displaced = basePos + dir * (morph + mousePulse);
 
     vec4 mvPosition = modelViewMatrix * vec4(displaced, 1.0);
     gl_Position = projectionMatrix * mvPosition;
 
-    float sizeScale = uPointSize * (0.75 + 0.65 * aSeed + mousePulse * 1.1);
+    float sizeScale = uPointSize * (0.75 + 0.65 * aSeed + mousePulse * 1.0);
     gl_PointSize = clamp(sizeScale * uPixelRatio * (5.2 / max(1.0, -mvPosition.z)), 1.5, 22.0);
 
-    vMix = clamp(0.5 + 0.5 * wave2 + mouseAlignment * 0.35, 0.0, 1.0);
-    vAlpha = clamp(0.45 + 0.55 * (1.0 - aLayer * 0.35) + mouseAlignment * 0.25, 0.2, 1.0);
+    vMix = clamp(0.42 + 0.45 * wave2 + s2 * 0.25 + mouseAlignment * 0.3, 0.0, 1.0);
+    vAlpha = clamp(0.42 + 0.52 * (1.0 - aLayer * 0.32) + mouseAlignment * 0.22, 0.18, 0.96);
   }
 `;
 
@@ -66,10 +75,10 @@ const FRAGMENT_SHADER = /* glsl */ `
     float dist = length(gl_PointCoord - vec2(0.5));
     if (dist > 0.5) discard;
 
-    float coreGlow = smoothstep(0.5, 0.04, dist);
+    float coreGlow = smoothstep(0.5, 0.05, dist);
     float hotCenter = smoothstep(0.22, 0.0, dist);
     vec3 color = mix(uColorViolet, uColorCyan, vMix);
-    color = mix(color, vec3(0.92, 0.98, 1.0), hotCenter * 0.55);
+    color = mix(color, vec3(0.92, 0.98, 1.0), hotCenter * 0.5);
 
     gl_FragColor = vec4(color, coreGlow * vAlpha);
   }
@@ -87,12 +96,14 @@ export function MorphingParticleSphere({
   const ring2Ref = useRef<THREE.Mesh>(null);
   const starfieldRef = useRef<THREE.Points>(null);
 
-  const particleCount = quality === "high" ? 2600 : 950;
-  const starCount = quality === "high" ? 1300 : 420;
+  const particleCount = quality === "high" ? 2400 : 880;
+  const starCount = quality === "high" ? 1200 : 380;
 
-  // Layered Fibonacci particle sphere (outer + inner shell)
   const sphereGeometry = useMemo(() => {
-    const positions = new Float32Array(particleCount * 3);
+    const posA = new Float32Array(particleCount * 3); // Sphere
+    const posB = new Float32Array(particleCount * 3); // Spiral Helix
+    const posC = new Float32Array(particleCount * 3); // Wave Lattice Tunnel
+    const posD = new Float32Array(particleCount * 3); // Nebula Torus Ring
     const seeds = new Float32Array(particleCount);
     const layers = new Float32Array(particleCount);
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
@@ -102,27 +113,54 @@ export function MorphingParticleSphere({
       const y = 1 - t * 2;
       const radiusAtY = Math.sqrt(Math.max(0, 1 - y * y));
       const theta = goldenAngle * i;
-
-      // Alternate between primary outer shell and deeper inner shell
       const isOuter = i % 4 !== 0;
-      const baseRadius = isOuter ? 1.62 : 1.18;
 
-      positions[i * 3] = Math.cos(theta) * radiusAtY * baseRadius;
-      positions[i * 3 + 1] = y * baseRadius;
-      positions[i * 3 + 2] = Math.sin(theta) * radiusAtY * baseRadius;
+      // Shape A: Layered Morphing Sphere
+      const rA = isOuter ? 1.75 : 1.24;
+      posA[i * 3] = Math.cos(theta) * radiusAtY * rA;
+      posA[i * 3 + 1] = y * rA;
+      posA[i * 3 + 2] = Math.sin(theta) * radiusAtY * rA;
+
+      // Shape B: Expanding 3D Helix Ribbon along depth
+      const helixAngle = t * Math.PI * 14 + (i % 2) * Math.PI;
+      const helixRadius = 1.65 + (i % 5) * 0.22;
+      posB[i * 3] = Math.cos(helixAngle) * helixRadius;
+      posB[i * 3 + 1] = (t - 0.5) * 6.5;
+      posB[i * 3 + 2] = Math.sin(helixAngle) * helixRadius - 2.6;
+
+      // Shape C: Cosmic Wave Tunnel Grid
+      const cols = Math.ceil(Math.sqrt(particleCount));
+      const gx = (i % cols) / cols - 0.5;
+      const gz = Math.floor(i / cols) / cols - 0.5;
+      const radial = Math.sqrt(gx * gx + gz * gz);
+      posC[i * 3] = gx * 7.8;
+      posC[i * 3 + 1] = Math.sin(radial * 12.0) * 0.85 + (isOuter ? 1.1 : -1.1);
+      posC[i * 3 + 2] = gz * 8.5 - 5.8;
+
+      // Shape D: Converging Torus Constellation
+      const u = t * Math.PI * 2 * 5;
+      const v = theta;
+      const majorR = 2.6;
+      const minorR = isOuter ? 0.85 : 0.45;
+      posD[i * 3] = (majorR + minorR * Math.cos(v)) * Math.cos(u);
+      posD[i * 3 + 1] = minorR * Math.sin(v) * 1.1;
+      posD[i * 3 + 2] = (majorR + minorR * Math.cos(v)) * Math.sin(u) - 8.2;
 
       seeds[i] = ((i * 9301 + 49297) % 233280) / 233280;
       layers[i] = isOuter ? 0.0 : 1.0;
     }
 
     const geom = new THREE.BufferGeometry();
-    geom.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    geom.setAttribute("position", new THREE.BufferAttribute(posA, 3));
+    geom.setAttribute("aShapeB", new THREE.BufferAttribute(posB, 3));
+    geom.setAttribute("aShapeC", new THREE.BufferAttribute(posC, 3));
+    geom.setAttribute("aShapeD", new THREE.BufferAttribute(posD, 3));
     geom.setAttribute("aSeed", new THREE.BufferAttribute(seeds, 1));
     geom.setAttribute("aLayer", new THREE.BufferAttribute(layers, 1));
     return geom;
   }, [particleCount]);
 
-  // Deep-space starfield extending along Z for scroll fly-through parallax
+  // Deep-space starfield extending along -Z for scroll depth
   const starGeometry = useMemo(() => {
     const positions = new Float32Array(starCount * 3);
     const colors = new Float32Array(starCount * 3);
@@ -131,7 +169,6 @@ export function MorphingParticleSphere({
     const white = new THREE.Color("#E2E8F0");
 
     for (let i = 0; i < starCount; i++) {
-      // Deterministic pseudo-random spread
       const r1 = Math.sin(i * 12.9898) * 43758.5453;
       const r2 = Math.sin(i * 78.233) * 43758.5453;
       const r3 = Math.sin(i * 39.425) * 43758.5453;
@@ -139,9 +176,9 @@ export function MorphingParticleSphere({
       const fy = r2 - Math.floor(r2);
       const fz = r3 - Math.floor(r3);
 
-      positions[i * 3] = (fx - 0.5) * 24;
-      positions[i * 3 + 1] = (fy - 0.5) * 16;
-      positions[i * 3 + 2] = 4 - fz * 26;
+      positions[i * 3] = (fx - 0.5) * 26;
+      positions[i * 3 + 1] = (fy - 0.5) * 18;
+      positions[i * 3 + 2] = 5 - fz * 32;
 
       const c = i % 5 === 0 ? cyan : i % 3 === 0 ? violet : white;
       colors[i * 3] = c.r;
@@ -155,7 +192,6 @@ export function MorphingParticleSphere({
     return geom;
   }, [starCount]);
 
-  // Soft circular star sprite texture so close stars never look square
   const starTexture = useMemo(() => {
     if (typeof document === "undefined") return null;
     const canvas = document.createElement("canvas");
@@ -183,7 +219,7 @@ export function MorphingParticleSphere({
       uPixelRatio: {
         value: typeof window !== "undefined" ? Math.min(window.devicePixelRatio, 2) : 1,
       },
-      uPointSize: { value: quality === "high" ? 3.4 : 4.2 },
+      uPointSize: { value: quality === "high" ? 3.2 : 4.0 },
       uColorViolet: { value: new THREE.Color("#8B5CF6") },
       uColorCyan: { value: new THREE.Color("#22D3EE") },
     }),
@@ -197,7 +233,6 @@ export function MorphingParticleSphere({
     const targetMouseX = pointerRef.current.x;
     const targetMouseY = pointerRef.current.y;
 
-    // Smooth shader uniform updates
     shaderUniforms.uTime.value = elapsed;
     shaderUniforms.uMouse.value.x = THREE.MathUtils.lerp(
       shaderUniforms.uMouse.value.x,
@@ -212,15 +247,14 @@ export function MorphingParticleSphere({
     shaderUniforms.uScroll.value = THREE.MathUtils.lerp(
       shaderUniforms.uScroll.value,
       scroll,
-      dt * 5
+      dt * 4.5
     );
 
     if (groupRef.current) {
-      // Desktop places the sphere to the right of the hero copy; mobile places it cleanly in the upper showcase zone
-      const baseX = isMobile ? 0 : 1.55;
-      const baseY = isMobile ? 1.55 : 0.0;
-      const targetX = baseX + targetMouseX * 0.22 - scroll * (isMobile ? 0 : 0.8);
-      const targetY = baseY + targetMouseY * 0.18 + Math.sin(elapsed * 0.6) * 0.07;
+      const baseX = isMobile ? 0 : 1.45 * (1 - Math.min(1, scroll * 2.2));
+      const baseY = isMobile ? 0.65 * (1 - Math.min(1, scroll * 2.5)) : 0.0;
+      const targetX = baseX + targetMouseX * 0.2;
+      const targetY = baseY + targetMouseY * 0.16 + Math.sin(elapsed * 0.55) * 0.06;
 
       groupRef.current.position.x = THREE.MathUtils.lerp(
         groupRef.current.position.x,
@@ -233,44 +267,39 @@ export function MorphingParticleSphere({
         dt * 3.5
       );
 
-      groupRef.current.rotation.y += dt * 0.14;
+      groupRef.current.rotation.y += dt * 0.12;
       groupRef.current.rotation.x = THREE.MathUtils.lerp(
         groupRef.current.rotation.x,
-        targetMouseY * 0.28,
+        targetMouseY * 0.22,
         dt * 3
       );
-      groupRef.current.rotation.z = THREE.MathUtils.lerp(
-        groupRef.current.rotation.z,
-        -targetMouseX * 0.18,
-        dt * 3
-      );
-
-      const scale = isMobile ? 0.62 : 1.0;
-      groupRef.current.scale.setScalar(scale);
+      groupRef.current.scale.setScalar(isMobile ? 0.72 : 1.0);
     }
 
     if (wireframeRef.current) {
-      wireframeRef.current.rotation.y -= dt * 0.2;
-      wireframeRef.current.rotation.z += dt * 0.12;
+      wireframeRef.current.rotation.y -= dt * 0.18;
+      wireframeRef.current.rotation.z += dt * 0.1;
+      const coreOpacity = Math.max(0.03, 0.18 * (1 - scroll * 1.4));
+      (wireframeRef.current.material as THREE.MeshBasicMaterial).opacity = coreOpacity;
     }
 
     if (ring1Ref.current) {
-      ring1Ref.current.rotation.z += dt * 0.25;
+      ring1Ref.current.rotation.z += dt * 0.22;
     }
 
     if (ring2Ref.current) {
-      ring2Ref.current.rotation.x -= dt * 0.18;
+      ring2Ref.current.rotation.x -= dt * 0.16;
     }
 
     if (starfieldRef.current) {
       starfieldRef.current.rotation.y = THREE.MathUtils.lerp(
         starfieldRef.current.rotation.y,
-        targetMouseX * 0.08,
+        targetMouseX * 0.06,
         dt * 2
       );
       starfieldRef.current.rotation.x = THREE.MathUtils.lerp(
         starfieldRef.current.rotation.x,
-        -targetMouseY * 0.06,
+        -targetMouseY * 0.05,
         dt * 2
       );
     }
@@ -286,15 +315,14 @@ export function MorphingParticleSphere({
           alphaTest={0.01}
           vertexColors
           transparent
-          opacity={0.85}
+          opacity={0.82}
           depthWrite={false}
           blending={THREE.AdditiveBlending}
         />
       </points>
 
-      {/* Hero Morphing Particle Sphere assembly */}
-      <group ref={groupRef} position={[isMobile ? 0 : 1.55, isMobile ? 1.55 : 0, 0]}>
-        {/* Outer & inner morphing particle shells */}
+      {/* Scroll-morphing particle assembly */}
+      <group ref={groupRef} position={[isMobile ? 0 : 1.45, isMobile ? 0.65 : 0, 0]}>
         <points geometry={sphereGeometry}>
           <shaderMaterial
             vertexShader={VERTEX_SHADER}
@@ -306,45 +334,32 @@ export function MorphingParticleSphere({
           />
         </points>
 
-        {/* Inner luminous wireframe core */}
         <mesh ref={wireframeRef}>
           <icosahedronGeometry args={[0.92, quality === "high" ? 2 : 1]} />
           <meshBasicMaterial
             color="#8B5CF6"
             wireframe
             transparent
-            opacity={0.22}
+            opacity={0.18}
           />
         </mesh>
 
-        {/* Inner glowing plasma core */}
-        <mesh>
-          <sphereGeometry args={[0.42, 24, 24]} />
-          <meshBasicMaterial
-            color="#22D3EE"
-            transparent
-            opacity={0.14}
-            blending={THREE.AdditiveBlending}
-          />
-        </mesh>
-
-        {/* Dual tilted orbital energy rings */}
         <mesh ref={ring1Ref} rotation={[Math.PI / 2.6, 0.35, 0]}>
-          <torusGeometry args={[2.15, 0.008, 8, quality === "high" ? 110 : 64]} />
+          <torusGeometry args={[2.25, 0.007, 8, quality === "high" ? 100 : 56]} />
           <meshBasicMaterial
             color="#22D3EE"
             transparent
-            opacity={0.35}
+            opacity={0.28}
             blending={THREE.AdditiveBlending}
           />
         </mesh>
 
         <mesh ref={ring2Ref} rotation={[-Math.PI / 3.1, -0.45, 0.2]}>
-          <torusGeometry args={[2.35, 0.007, 8, quality === "high" ? 110 : 64]} />
+          <torusGeometry args={[2.45, 0.006, 8, quality === "high" ? 100 : 56]} />
           <meshBasicMaterial
             color="#A78BFA"
             transparent
-            opacity={0.28}
+            opacity={0.22}
             blending={THREE.AdditiveBlending}
           />
         </mesh>

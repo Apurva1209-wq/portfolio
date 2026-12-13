@@ -1,145 +1,114 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
-import { skillCategories } from "@/data/skills";
+import { portfolioData } from "@/data/portfolio";
+import { useSceneQuality } from "@/hooks/useSceneQuality";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-const marqueeRow1 = [
-  "ASP.NET Core 8",
-  "React.js",
-  "Next.js",
-  "C#",
-  "Node.js",
-  "TypeScript",
-  "MongoDB",
-  "Tailwind CSS",
-];
+const LazySkillsGlobe = dynamic(
+  () => import("@/components/three/SkillsGlobe3D"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="w-full h-[360px] sm:h-[440px] flex items-center justify-center">
+        <div className="w-48 h-48 rounded-full border border-violet-500/30 bg-violet-500/10 blur-xl animate-pulse" />
+      </div>
+    ),
+  }
+);
 
-const marqueeRow2 = [
-  "SignalR",
-  "Express.js",
-  "Entity Framework Core",
-  "Three.js",
-  "Generative AI",
-  "Prisma ORM",
-  "JWT Authentication",
-  "MySQL",
-];
+function StaticGlobeFallback() {
+  const flatSkills = portfolioData.skillCategories.flatMap((c) => c.skills).slice(0, 18);
+  return (
+    <div className="py-8 px-4 flex flex-wrap justify-center gap-2.5 max-w-3xl mx-auto">
+      {flatSkills.map((skill, idx) => (
+        <span
+          key={skill}
+          className={`px-3.5 py-1.5 rounded-full text-xs font-mono border ${
+            idx % 2 === 0
+              ? "bg-cyan-500/10 border-cyan-400/35 text-cyan-200"
+              : "bg-violet-500/10 border-violet-400/35 text-violet-200"
+          }`}
+        >
+          {skill}
+        </span>
+      ))}
+    </div>
+  );
+}
 
 export function Skills() {
-  const [hoveredRow, setHoveredRow] = useState<string | null>(null);
-  const [pausedMarquee, setPausedMarquee] = useState(false);
+  const { quality, isMobile } = useSceneQuality();
   const reducedMotion = useReducedMotion();
 
   return (
     <section
       id="skills"
-      aria-label="Technical Skills Section"
-      className="py-24 sm:py-32 bg-paper-2 border-y border-border text-ink overflow-hidden"
+      aria-label="Technical Skills"
+      className="relative py-16 sm:py-24 px-5 sm:px-8"
     >
-      <div className="max-w-content mx-auto px-6 sm:px-10 mb-14">
-        <div className="font-mono text-xs uppercase tracking-[0.25em] text-coral font-semibold mb-2">
-          Folio Section // 02
-        </div>
-        <h2 className="font-display section-title text-ink font-normal tracking-tight">
-          Craft & Toolkit
-        </h2>
-        <p className="mt-4 text-base text-muted max-w-prose">
-          Technical proficiencies categorized across client interfaces, backend architecture, relational/document persistence, and emerging AI technologies.
-        </p>
-      </div>
-
-      {/* Row 1: Large Infinite Marquee in Display Type (Moving Left) */}
-      <div
-        onMouseEnter={() => setPausedMarquee(true)}
-        onMouseLeave={() => setPausedMarquee(false)}
-        className="w-full py-2 border-y border-border/80 select-none overflow-hidden"
-      >
+      <div className="max-w-content mx-auto space-y-10">
+        {/* Section Header */}
         <motion.div
-          animate={
-            reducedMotion || pausedMarquee
-              ? {}
-              : { x: ["0%", "-50%"] }
-          }
-          transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
-          className="flex items-center gap-10 whitespace-nowrap shrink-0"
+          initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6 }}
+          className="space-y-3"
         >
-          {[...marqueeRow1, ...marqueeRow1, ...marqueeRow1].map((item, idx) => (
-            <span key={idx} className="flex items-center gap-10">
-              <span className="font-display text-4xl sm:text-6xl md:text-7xl italic text-ink/85 hover:text-coral transition-colors">
-                {item}
-              </span>
-              <span className="text-coral text-2xl font-bold">✦</span>
+          <div className="flex items-center gap-3">
+            <span className="h-[2px] w-8 bg-gradient-to-r from-violet-400 to-cyan-400" />
+            <span className="font-mono text-xs uppercase tracking-[0.24em] text-cyan-300">
+              Technical Stack
             </span>
-          ))}
+          </div>
+          <h2 className="font-display text-3xl sm:text-5xl font-bold text-slate-50">
+            Skills &amp; <span className="text-gradient-electric">Core Capabilities</span>
+          </h2>
         </motion.div>
-      </div>
 
-      {/* Row 2: Large Infinite Marquee in Display Type (Moving Right) */}
-      <div
-        onMouseEnter={() => setPausedMarquee(true)}
-        onMouseLeave={() => setPausedMarquee(false)}
-        className="w-full py-2 border-b border-border/80 select-none overflow-hidden bg-paper/40"
-      >
-        <motion.div
-          animate={
-            reducedMotion || pausedMarquee
-              ? {}
-              : { x: ["-50%", "0%"] }
-          }
-          transition={{ duration: 32, repeat: Infinity, ease: "linear" }}
-          className="flex items-center gap-10 whitespace-nowrap shrink-0"
-        >
-          {[...marqueeRow2, ...marqueeRow2, ...marqueeRow2].map((item, idx) => (
-            <span key={idx} className="flex items-center gap-10">
-              <span className="font-display text-4xl sm:text-6xl md:text-7xl font-normal text-ink/80 hover:text-coral transition-colors">
-                {item}
-              </span>
-              <span className="text-coral text-2xl font-bold">✦</span>
-            </span>
-          ))}
-        </motion.div>
-      </div>
-
-      {/* Table-Style Categorized Ledger List */}
-      <div className="max-w-content mx-auto px-6 sm:px-10 mt-16">
-        <div className="text-xs font-mono uppercase tracking-[0.2em] text-coral font-semibold mb-6">
-          [ Categorized Competencies Table ]
+        {/* Rotating 3D Technology Globe */}
+        <div className="glass-panel rounded-3xl border border-violet-500/25 overflow-hidden">
+          {quality === "static" ? (
+            <StaticGlobeFallback />
+          ) : (
+            <LazySkillsGlobe quality={quality} isMobile={isMobile} />
+          )}
         </div>
 
-        <div className="border-t border-border divide-y divide-border">
-          {skillCategories.map((category, idx) => (
-            <div
+        {/* Grouped Skills List Directly Below Globe */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+          {portfolioData.skillCategories.map((category, idx) => (
+            <motion.div
               key={category.id}
-              onMouseEnter={() => setHoveredRow(category.id)}
-              onMouseLeave={() => setHoveredRow(null)}
-              className={`py-6 px-4 -mx-4 rounded-xl transition-all duration-300 flex flex-col lg:flex-row lg:items-baseline justify-between gap-4 ${
-                hoveredRow === category.id
-                  ? "bg-peach-soft/50 shadow-sm"
-                  : "hover:bg-paper/50"
-              }`}
+              initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5, delay: idx * 0.05 }}
+              className="glass-panel rounded-2xl p-6 border border-slate-700/40 hover:border-cyan-400/45 transition-colors flex flex-col justify-between"
             >
-              <div className="lg:w-1/4">
-                <span className="font-mono text-xs text-muted block mb-1">
-                  [ 0{idx + 1} ]
-                </span>
-                <h3 className="font-display text-2xl font-semibold text-ink">
+              <div>
+                <h3 className="font-display text-lg font-bold text-slate-50">
                   {category.name}
                 </h3>
-              </div>
+                <p className="font-body text-xs text-slate-400 mt-1 mb-4">
+                  {category.description}
+                </p>
 
-              <div className="lg:w-3/4 flex flex-wrap gap-2 items-center">
-                {category.skills.map((skill, sIdx) => (
-                  <span
-                    key={sIdx}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border/80 bg-paper text-xs font-mono text-ink shadow-sm hover:border-coral hover:text-coral transition-colors"
-                  >
-                    <span>{skill}</span>
-                  </span>
-                ))}
+                <div className="flex flex-wrap gap-2">
+                  {category.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-2.5 py-1 rounded-lg bg-[#040714]/70 border border-violet-400/25 text-xs font-mono text-slate-200"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
