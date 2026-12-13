@@ -73,7 +73,7 @@ export function Hero() {
           >
             <MagneticButton
               href={profile.resume.localUrl}
-              download="Apurva_Patil_Resume.pdf"
+              download="Apurva-Patil-Resume.pdf"
               className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-violet-600 to-cyan-500 text-white font-display text-sm font-semibold tracking-wide shadow-glow-violet hover:shadow-glow-cyan transition-all duration-300"
             >
               <Download className="w-4 h-4" />

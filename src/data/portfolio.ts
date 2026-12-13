@@ -72,7 +72,7 @@ export const portfolioData = {
       ".NET Developer and MCA student (CGPA 9.45) building secure, scalable web apps with C#, ASP.NET Core 8, Entity Framework Core and MySQL. Built a role-based system with JWT, 18+ REST APIs, clean architecture and SignalR, and improved query performance by 35%. Strong in OOP, MVC, SQL optimization, Git and CI/CD, with Jira and Slack teamwork.",
     photoUrl: "/images/apurva-profile.jpeg",
     resume: {
-      localUrl: "/Apurva_Patil_Resume.pdf",
+      localUrl: "/Apurva-Patil-Resume.pdf",
     },
     contact: {
       email: "patilapurva1209@gmail.com",
@@ -194,7 +194,6 @@ export const portfolioData = {
       id: "intellobloom",
       role: "Software Development Trainee",
       company: "Intellobloom Interactive Learnings Pvt. Ltd.",
-      companyUrl: "https://intellistem.in",
       period: "Jul 2026 - Present",
       current: true,
       technologies: [
@@ -287,38 +286,6 @@ export const portfolioData = {
         "Third-party AI API integration",
         "Structured workflows and error handling",
       ],
-    },
-  ] as ProjectItem[],
-
-  // Preserved from prior workspace data pending explicit user confirmation before removal
-  legacyProjects: [
-    {
-      id: "intellistem",
-      index: "04",
-      title: "IntelliSTEM – Educational Technology Platform",
-      category: "EdTech Platform",
-      description:
-        "An educational technology platform focused on interactive learning and STEM education.",
-      technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "Framer Motion"],
-      liveUrl: "https://intellistem.in",
-    },
-    {
-      id: "pdf-ai-chatbot",
-      index: "05",
-      title: "PDF AI Chatbot",
-      category: "Generative AI",
-      description:
-        "An AI-powered application that allows users to upload PDF documents and ask questions about their content.",
-      technologies: [],
-    },
-    {
-      id: "agniwach",
-      index: "06",
-      title: "Agniwach – Interactive 3D Project",
-      category: "Creative WebGL / 3D",
-      description:
-        "An interactive 3D web experience developed using Three.js to explore browser-based 3D graphics and interactions.",
-      technologies: ["Three.js", "JavaScript"],
     },
   ] as ProjectItem[],
 
